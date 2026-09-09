@@ -282,6 +282,76 @@
 
         .cv-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
+        .hero-freelance-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          color: var(--accent);
+          background: rgba(99, 102, 241, 0.08);
+          border: 1px dashed var(--accent);
+          padding: 0.6rem 1rem;
+          border-radius: 0.5rem;
+          font-size: 0.9rem;
+          font-weight: 600;
+          text-decoration: none;
+          transition: background 0.3s, transform 0.2s;
+        }
+        .hero-freelance-badge:hover { background: rgba(99, 102, 241, 0.18); transform: translateY(-2px); }
+
+        /* BANNER DE SERVICIOS */
+        .services-banner {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1.5rem;
+          background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.05));
+          border: 1px solid var(--accent);
+          border-radius: var(--radius);
+          padding: 2rem;
+        }
+        .services-banner-text h2 { margin: 0 0 0.5rem; font-size: 1.5rem; color: var(--text); }
+        .services-banner-text p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 560px; }
+        .services-banner-text strong { color: var(--text); }
+
+        .btn-services-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          white-space: nowrap;
+          background: var(--accent);
+          color: white;
+          padding: 0.9rem 1.6rem;
+          border-radius: 0.5rem;
+          text-decoration: none;
+          font-weight: 700;
+          transition: all 0.3s ease;
+        }
+        .btn-services-cta:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4); }
+
+        /* BLOQUES COLAPSABLES PARA REDUCIR LA DENSIDAD DE INFORMACIÓN */
+        summary {
+          cursor: pointer;
+          color: var(--accent);
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 0.9rem 1.2rem;
+          background: var(--card-bg);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          list-style: none;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::before { content: "+ "; }
+        details[open] > summary::before { content: "− "; }
+
+        .card details summary {
+          padding: 0.6rem 0.9rem;
+          font-size: 0.85rem;
+          background: transparent;
+          border-style: dashed;
+        }
+
         .btn-view-cv {
             display: inline-flex;
             align-items: center;
@@ -429,6 +499,7 @@
           .hero-text { text-align: left; } 
           .typewriter-container { justify-content: center; display: flex; }
           .cv-actions { justify-content: center; }
+          .services-banner { flex-direction: column; text-align: center; }
           .main-nav ul { flex-wrap: wrap; justify-content: center; }
           .contact-list li { justify-content: center; flex-direction: column; text-align: center; gap: 0.5rem;}
           .footer-inner { flex-direction: column; text-align: center; justify-content: center; }
@@ -450,11 +521,11 @@
         <nav class="main-nav">
           <ul>
             <li><a href="#perfil">Perfil</a></li>
+            <li><a href="#servicios">Servicios</a></li>
             <li><a href="#experiencia">Experiencia</a></li>
             <li><a href="#formacion">Formación</a></li>
             <li><a href="#proyectos">Proyectos</a></li>
             <li><a href="#habilidades">Habilidades</a></li>
-            <li><a href="#servicios">Servicios</a></li>
             <li><a href="#contacto-form">Contacto</a></li>
           </ul>
         </nav>
@@ -496,6 +567,10 @@
                     <span style="font-size: 1.2rem;">👁️</span> Ver CV
                 </a>
               </div>
+
+              <a href="#servicios" class="hero-freelance-badge mt-1-5">
+                <span>💼</span> ¿Necesitas una web o app? Ofrezco servicios de desarrollo →
+              </a>
             </div>
             
             <aside class="hero-card contact-info animate-hero-right" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
@@ -534,6 +609,67 @@
               </ul>
             </aside>
           </div>
+        </section>
+
+        <section id="servicios" class="section mt-3">
+          <div class="services-banner reveal">
+            <div class="services-banner-text">
+              <h2>¿Necesitas una web o una app?</h2>
+              <p>Desarrollo landings, portfolios y sitios a medida para negocios y comunidades online. Estudio <strong>CFGS DAW</strong> ahora y <strong>CFGS DAM</strong> después, para cubrir desarrollo web, de escritorio y móvil.</p>
+            </div>
+            <a href="#contacto-form" class="btn-services-cta magnetic-btn">Hablemos de tu proyecto →</a>
+          </div>
+
+          <details class="services-examples reveal">
+            <summary>Ver proyectos reales que he desarrollado</summary>
+
+            <div class="card-grid grid-1 mt-1-5">
+
+              <div class="card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
+                <div class="card-meta">Landing de Reclutamiento</div>
+                <h3>SAED — San Andreas Emergency Departments</h3>
+                <p class="card-text-justified">
+                  Landing page de reclutamiento para una comunidad de roleplay en FiveM, con formulario de postulación validado y presentación de los departamentos de emergencia médicos y de bomberos.
+                </p>
+                <div class="skills-container skills-project">
+                  <span class="skill-tag skill-tag-sm">HTML5</span>
+                  <span class="skill-tag skill-tag-sm">CSS</span>
+                  <span class="skill-tag skill-tag-sm">JavaScript</span>
+                </div>
+                <a href="https://saed-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
+              </div>
+
+              <div class="card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
+                <div class="card-meta">Web de Comunidad Online</div>
+                <h3>Old State RP</h3>
+                <p class="card-text-justified">
+                  Sitio oficial de una comunidad de roleplay serio en FiveM: normativa, cola de conexión, panel con inicio de sesión mediante Discord, economía dinámica, facciones y tienda integrada.
+                </p>
+                <div class="skills-container skills-project">
+                  <span class="skill-tag skill-tag-sm">HTML5</span>
+                  <span class="skill-tag skill-tag-sm">CSS</span>
+                  <span class="skill-tag skill-tag-sm">JavaScript</span>
+                  <span class="skill-tag skill-tag-sm">Discord OAuth</span>
+                </div>
+                <a href="https://oldstate.sub-yorkhost.fr/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
+              </div>
+
+              <div class="card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
+                <div class="card-meta">Portfolio Profesional</div>
+                <h3>Luis Mira — Locutor de Voz en Off</h3>
+                <p class="card-text-justified">
+                  Portfolio profesional para un locutor de voz en off, con demos de audio, reseñas de clientes y formulario de contacto para solicitar presupuestos.
+                </p>
+                <div class="skills-container skills-project">
+                  <span class="skill-tag skill-tag-sm">HTML5</span>
+                  <span class="skill-tag skill-tag-sm">CSS</span>
+                  <span class="skill-tag skill-tag-sm">JavaScript</span>
+                </div>
+                <a href="https://luismiralavozenoff.com/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
+              </div>
+
+            </div>
+          </details>
         </section>
 
         <section id="experiencia" class="section">
@@ -598,30 +734,32 @@
     </div>
   </div>
 
-          <h2 class="section-title reveal mt-3">Cursos y Certificaciones</h2>
-          <div class="card-grid">
-            <div class="card reveal" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
-              <div class="card-meta">Formación Bilib</div>
-              <h3>Sistemas Operativos</h3>
-              <ul class="list-spaced">
-                <li>Curso de Administración de sistemas Linux.</li>
-                <li>Curso completo de Ubuntu versión 18.04 LTS.</li>
-              </ul>
+          <details class="reveal mt-2">
+            <summary>Ver cursos y certificaciones complementarias</summary>
+            <div class="card-grid mt-1-5">
+              <div class="card" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
+                <div class="card-meta">Formación Bilib</div>
+                <h3>Sistemas Operativos</h3>
+                <ul class="list-spaced">
+                  <li>Curso de Administración de sistemas Linux.</li>
+                  <li>Curso completo de Ubuntu versión 18.04 LTS.</li>
+                </ul>
+              </div>
+
+              <div class="card" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
+                <div class="card-meta">Formación Midudev</div>
+                <h3>Desarrollo y Tecnologías Web</h3>
+                <ul class="list-spaced">
+                  <li>Curso de CSS desde Cero.</li>
+                  <li>Introducción a la IA para Developers.</li>
+                  <li>Curso de Astro y Headless CMS.</li>
+                  <li>Curso de Python desde Cero.</li>
+                  <li>Curso de GSAP desde Cero.</li>
+                  <li>Curso de Desarrollo Web con IA.</li>
+                </ul>
+              </div>
             </div>
-            
-            <div class="card reveal" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
-              <div class="card-meta">Formación Midudev</div>
-              <h3>Desarrollo y Tecnologías Web</h3>
-              <ul class="list-spaced">
-                <li>Curso de CSS desde Cero.</li>
-                <li>Introducción a la IA para Developers.</li>
-                <li>Curso de Astro y Headless CMS.</li>
-                <li>Curso de Python desde Cero.</li>
-                <li>Curso de GSAP desde Cero.</li>
-                <li>Curso de Desarrollo Web con IA.</li>
-              </ul>
-            </div>
-          </div>
+          </details>
         </section>
 
         <section id="proyectos" class="section mt-3">
@@ -634,15 +772,18 @@
               <p class="card-text-justified">
                 Desarrollo de un ecosistema compuesto por dos recursos interconectados (`nebula_personalizacion` y `nebula_imghost`) para servidores de Roleplay. Este sistema soluciona el problema de depender de enlaces externos para las imágenes dentro del juego, permitiendo una inmersión completa al simular tiendas de diseño reales.
               </p>
-              
-              <ul class="project-list">
-                <li class="mb-0-5"><strong>Microservicio NUI (`nebula_imghost`):</strong> Implementación de una interfaz gráfica (HTML/JS) que intercepta el portapapeles (Ctrl+V). Utiliza un <code>&lt;canvas&gt;</code> invisible para redimensionar dinámicamente la imagen y codificarla a Base64 WebP, optimizando drásticamente la carga de la base de datos.</li>
-                <li class="mb-0-5"><strong>Backend y Lógica (`nebula_personalizacion`):</strong> Script en Lua conectado a MySQL. Gestiona permisos dinámicos por rango de trabajo, creación de zonas de interacción (Raycasting con <code>ox_target</code>), consumo de inventario y un panel de administración para aprobar/denegar diseños.</li>
-                <li class="mb-0-5"><strong>Modo Developer e Integración:</strong> El script incluye un entorno de desarrollo estructurado que separa la administración técnica del rol de los jugadores (IC), manteniendo el panel de monitoreo activo tras reinicios y enviando logs detallados del admin menu de forma invisible para los usuarios.</li>
-                <li><strong>Intercomunicación:</strong> Uso avanzado de <code>exports</code> y <code>NUICallbacks</code> para asegurar la comunicación fluida y segura entre la interfaz web asíncrona y la lógica del servidor.</li>
-              </ul>
-              
-              <div class="skills-container skills-project">
+
+              <details class="mt-1-5">
+                <summary>Ver detalles técnicos</summary>
+                <ul class="project-list">
+                  <li class="mb-0-5"><strong>Microservicio NUI (`nebula_imghost`):</strong> Implementación de una interfaz gráfica (HTML/JS) que intercepta el portapapeles (Ctrl+V). Utiliza un <code>&lt;canvas&gt;</code> invisible para redimensionar dinámicamente la imagen y codificarla a Base64 WebP, optimizando drásticamente la carga de la base de datos.</li>
+                  <li class="mb-0-5"><strong>Backend y Lógica (`nebula_personalizacion`):</strong> Script en Lua conectado a MySQL. Gestiona permisos dinámicos por rango de trabajo, creación de zonas de interacción (Raycasting con <code>ox_target</code>), consumo de inventario y un panel de administración para aprobar/denegar diseños.</li>
+                  <li class="mb-0-5"><strong>Modo Developer e Integración:</strong> El script incluye un entorno de desarrollo estructurado que separa la administración técnica del rol de los jugadores (IC), manteniendo el panel de monitoreo activo tras reinicios y enviando logs detallados del admin menu de forma invisible para los usuarios.</li>
+                  <li><strong>Intercomunicación:</strong> Uso avanzado de <code>exports</code> y <code>NUICallbacks</code> para asegurar la comunicación fluida y segura entre la interfaz web asíncrona y la lógica del servidor.</li>
+                </ul>
+              </details>
+
+              <div class="skills-container skills-project mt-1-5">
                 <span class="skill-tag skill-tag-sm">Lua</span>
                 <span class="skill-tag skill-tag-sm">JavaScript</span>  
                 <span class="skill-tag skill-tag-sm">HTML5</span>
@@ -726,63 +867,6 @@
           </div>
         </section>
 
-        <section id="servicios" class="section mt-3">
-          <h2 class="section-title reveal">Servicios como Programador</h2>
-
-          <div class="card reveal mb-1-5" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
-            <p class="card-text-justified">
-              Ofrezco desarrollo de páginas web y aplicaciones a medida: landing pages, portfolios, formularios de contacto/reclutamiento y sitios para comunidades online. Actualmente curso el <strong>CFGS de Desarrollo de Aplicaciones Web (DAW)</strong> y, al terminar, continuaré con el <strong>CFGS de Desarrollo de Aplicaciones Multiplataforma (DAM)</strong> para cubrir también el desarrollo de aplicaciones de escritorio y móviles, con el objetivo de dominar todas las áreas del desarrollo de software.
-            </p>
-          </div>
-
-          <div class="card-grid grid-1">
-
-            <div class="card reveal" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
-              <div class="card-meta">Landing de Reclutamiento</div>
-              <h3>SAED — San Andreas Emergency Departments</h3>
-              <p class="card-text-justified">
-                Landing page de reclutamiento para una comunidad de roleplay en FiveM, con formulario de postulación validado y presentación de los departamentos de emergencia médicos y de bomberos.
-              </p>
-              <div class="skills-container skills-project">
-                <span class="skill-tag skill-tag-sm">HTML5</span>
-                <span class="skill-tag skill-tag-sm">CSS</span>
-                <span class="skill-tag skill-tag-sm">JavaScript</span>
-              </div>
-              <a href="https://saed-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
-            </div>
-
-            <div class="card reveal" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
-              <div class="card-meta">Web de Comunidad Online</div>
-              <h3>Old State RP</h3>
-              <p class="card-text-justified">
-                Sitio oficial de una comunidad de roleplay serio en FiveM: normativa, cola de conexión, panel con inicio de sesión mediante Discord, economía dinámica, facciones y tienda integrada.
-              </p>
-              <div class="skills-container skills-project">
-                <span class="skill-tag skill-tag-sm">HTML5</span>
-                <span class="skill-tag skill-tag-sm">CSS</span>
-                <span class="skill-tag skill-tag-sm">JavaScript</span>
-                <span class="skill-tag skill-tag-sm">Discord OAuth</span>
-              </div>
-              <a href="https://oldstate.sub-yorkhost.fr/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
-            </div>
-
-            <div class="card reveal" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
-              <div class="card-meta">Portfolio Profesional</div>
-              <h3>Luis Mira — Locutor de Voz en Off</h3>
-              <p class="card-text-justified">
-                Portfolio profesional para un locutor de voz en off, con demos de audio, reseñas de clientes y formulario de contacto para solicitar presupuestos.
-              </p>
-              <div class="skills-container skills-project">
-                <span class="skill-tag skill-tag-sm">HTML5</span>
-                <span class="skill-tag skill-tag-sm">CSS</span>
-                <span class="skill-tag skill-tag-sm">JavaScript</span>
-              </div>
-              <a href="https://luismiralavozenoff.com/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
-            </div>
-
-          </div>
-        </section>
-
         <section id="contacto-form" class="section mt-3">
           <h2 class="section-title reveal">Contacto</h2>
           <div class="card reveal contact-card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
@@ -830,9 +914,9 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
             GitHub
           </a>
-          <a href="/login.html" aria-label="Acceso privado">
+          <a href="/login.html" aria-label="Login">
             <span style="font-size: 1.1rem; line-height: 1;">🔒</span>
-            Acceso privado
+            Login
           </a>
         </div>
       </div>
