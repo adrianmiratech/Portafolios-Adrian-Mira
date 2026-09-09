@@ -116,6 +116,7 @@
         }
 
         /* CLASES UTILITARIAS */
+        .mt-0-5 { margin-top: 0.5rem; }
         .mt-1-5 { margin-top: 1.5rem; }
         .mt-2 { margin-top: 2rem; }
         .mt-3 { margin-top: 3rem; }
@@ -282,52 +283,7 @@
 
         .cv-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
-        .hero-freelance-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          color: var(--accent);
-          background: rgba(99, 102, 241, 0.08);
-          border: 1px dashed var(--accent);
-          padding: 0.6rem 1rem;
-          border-radius: 0.5rem;
-          font-size: 0.9rem;
-          font-weight: 600;
-          text-decoration: none;
-          transition: background 0.3s, transform 0.2s;
-        }
-        .hero-freelance-badge:hover { background: rgba(99, 102, 241, 0.18); transform: translateY(-2px); }
-
-        /* BANNER DE SERVICIOS */
-        .services-banner {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1.5rem;
-          background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.05));
-          border: 1px solid var(--accent);
-          border-radius: var(--radius);
-          padding: 2rem;
-        }
-        .services-banner-text h2 { margin: 0 0 0.5rem; font-size: 1.5rem; color: var(--text); }
-        .services-banner-text p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 560px; }
-        .services-banner-text strong { color: var(--text); }
-
-        .btn-services-cta {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          white-space: nowrap;
-          background: var(--accent);
-          color: white;
-          padding: 0.9rem 1.6rem;
-          border-radius: 0.5rem;
-          text-decoration: none;
-          font-weight: 700;
-          transition: all 0.3s ease;
-        }
-        .btn-services-cta:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4); }
+        .services-intro strong { color: var(--text); }
 
         /* BLOQUES COLAPSABLES PARA REDUCIR LA DENSIDAD DE INFORMACIÓN */
         summary {
@@ -427,6 +383,9 @@
         .btn-project { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.2rem; padding: 0.5rem 1rem; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 0.4rem; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: all 0.3s ease; }
         .btn-project:hover { background: var(--accent); color: white; transform: translateY(-2px); }
 
+        .btn-project-solid { background: var(--accent); color: white; }
+        .btn-project-solid:hover { background: var(--accent-hover); }
+
         /* ESTILOS DEL FORMULARIO DE CONTACTO */
         .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
         .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -480,16 +439,14 @@
         .copy-hint { font-size: 0.7rem; color: var(--accent); margin-left: 0.4rem; opacity: 0; transition: opacity 0.2s; }
         .copy-hint.visible { opacity: 1; }
 
-        /* FOOTER MEJORADO */
-        footer { border-top: 1px solid var(--border); padding: 2.5rem 0; margin-top: 4rem; background: rgba(3, 7, 18, 0.4); }
-        .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
-        .footer-brand { display: flex; flex-direction: column; gap: 0.3rem; }
-        .footer-name { font-size: 1.1rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
-        .footer-copy { font-size: 0.85rem; color: var(--muted); }
-        .footer-social { display: flex; gap: 1.2rem; }
-        .footer-social a { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s, transform 0.2s; }
-        .footer-social a:hover { color: var(--accent); transform: translateY(-3px); }
-        .footer-social svg { width: 20px; height: 20px; fill: currentColor; }
+        /* FOOTER */
+        footer { border-top: 1px solid var(--border); padding: 1.25rem 0; margin-top: 2.5rem; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+        .footer-copy { font-size: 0.8rem; color: var(--muted); }
+        .footer-social { display: flex; align-items: center; gap: 1rem; }
+        .footer-social a { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 500; transition: color 0.3s; }
+        .footer-social a:hover { color: var(--accent); }
+        .footer-social svg { width: 15px; height: 15px; fill: currentColor; }
 
         /* RESPONSIVO */
         @media (max-width: 768px) {
@@ -499,12 +456,10 @@
           .hero-text { text-align: left; } 
           .typewriter-container { justify-content: center; display: flex; }
           .cv-actions { justify-content: center; }
-          .services-banner { flex-direction: column; text-align: center; }
           .main-nav ul { flex-wrap: wrap; justify-content: center; }
           .contact-list li { justify-content: center; flex-direction: column; text-align: center; gap: 0.5rem;}
           .footer-inner { flex-direction: column; text-align: center; justify-content: center; }
-          .footer-brand { align-items: center; }
-          .footer-social { justify-content: center; margin-top: 0.5rem; }
+          .footer-social { flex-wrap: wrap; justify-content: center; }
           .header-inner { flex-wrap: wrap; justify-content: center; }
           .back-to-top { width: 42px; height: 42px; bottom: 1rem; right: 1rem; }
         }
@@ -567,10 +522,6 @@
                     <span style="font-size: 1.2rem;">👁️</span> Ver CV
                 </a>
               </div>
-
-              <a href="#servicios" class="hero-freelance-badge mt-1-5">
-                <span>💼</span> ¿Necesitas una web o app? Ofrezco servicios de desarrollo →
-              </a>
             </div>
             
             <aside class="hero-card contact-info animate-hero-right" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
@@ -612,71 +563,46 @@
         </section>
 
         <section id="servicios" class="section mt-3">
-          <div class="services-banner reveal">
-            <div class="services-banner-text">
-              <h2>¿Necesitas una web o una app?</h2>
-              <p>Desarrollo landings, portfolios y sitios a medida para negocios y comunidades online. Estudio <strong>CFGS DAW</strong> ahora y <strong>CFGS DAM</strong> después, para cubrir desarrollo web, de escritorio y móvil.</p>
-            </div>
-            <a href="#contacto-form" class="btn-services-cta magnetic-btn">Hablemos de tu proyecto →</a>
+          <h2 class="section-title reveal">Servicios como Programador</h2>
+
+          <div class="card reveal services-intro">
+            <p class="card-text-justified mb-0-5">
+              Desarrollo landings, portfolios y sitios a medida para negocios y comunidades online. Estudio <strong>CFGS DAW</strong> ahora y <strong>CFGS DAM</strong> después, para cubrir también desarrollo de escritorio y móvil.
+            </p>
+            <a href="#contacto-form" class="btn-project btn-project-solid mt-1-5">Hablemos de tu proyecto →</a>
           </div>
 
-          <details class="services-examples reveal">
-            <summary>Ver proyectos reales que he desarrollado</summary>
+          <div class="card-grid mt-1-5">
 
-            <div class="card-grid grid-1 mt-1-5">
-
-              <div class="card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
-                <div class="card-meta">Landing de Reclutamiento</div>
-                <h3>SAED — San Andreas Emergency Departments</h3>
-                <p class="card-text-justified">
-                  Landing page de reclutamiento para una comunidad de roleplay en FiveM, con formulario de postulación validado y presentación de los departamentos de emergencia médicos y de bomberos.
-                </p>
-                <div class="skills-container skills-project">
-                  <span class="skill-tag skill-tag-sm">HTML5</span>
-                  <span class="skill-tag skill-tag-sm">CSS</span>
-                  <span class="skill-tag skill-tag-sm">JavaScript</span>
-                </div>
-                <a href="https://saed-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
-              </div>
-
-              <div class="card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
-                <div class="card-meta">Web de Comunidad Online</div>
-                <h3>Old State RP</h3>
-                <p class="card-text-justified">
-                  Sitio oficial de una comunidad de roleplay serio en FiveM: normativa, cola de conexión, panel con inicio de sesión mediante Discord, economía dinámica, facciones y tienda integrada.
-                </p>
-                <div class="skills-container skills-project">
-                  <span class="skill-tag skill-tag-sm">HTML5</span>
-                  <span class="skill-tag skill-tag-sm">CSS</span>
-                  <span class="skill-tag skill-tag-sm">JavaScript</span>
-                  <span class="skill-tag skill-tag-sm">Discord OAuth</span>
-                </div>
-                <a href="https://oldstate.sub-yorkhost.fr/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
-              </div>
-
-              <div class="card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
-                <div class="card-meta">Portfolio Profesional</div>
-                <h3>Luis Mira — Locutor de Voz en Off</h3>
-                <p class="card-text-justified">
-                  Portfolio profesional para un locutor de voz en off, con demos de audio, reseñas de clientes y formulario de contacto para solicitar presupuestos.
-                </p>
-                <div class="skills-container skills-project">
-                  <span class="skill-tag skill-tag-sm">HTML5</span>
-                  <span class="skill-tag skill-tag-sm">CSS</span>
-                  <span class="skill-tag skill-tag-sm">JavaScript</span>
-                </div>
-                <a href="https://luismiralavozenoff.com/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
-              </div>
-
+            <div class="card reveal">
+              <div class="card-meta">Landing de Reclutamiento</div>
+              <h3>SAED</h3>
+              <p class="card-desc mt-0-5">Web de reclutamiento para una comunidad de roleplay en FiveM.</p>
+              <a href="https://saed-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
             </div>
-          </details>
+
+            <div class="card reveal">
+              <div class="card-meta">Web de Comunidad</div>
+              <h3>Old State RP</h3>
+              <p class="card-desc mt-0-5">Comunidad de roleplay con panel, login de Discord y tienda.</p>
+              <a href="https://oldstate.sub-yorkhost.fr/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+            </div>
+
+            <div class="card reveal">
+              <div class="card-meta">Portfolio Profesional</div>
+              <h3>Luis Mira</h3>
+              <p class="card-desc mt-0-5">Portfolio de un locutor de voz en off, con demos y contacto.</p>
+              <a href="https://luismiralavozenoff.com/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+            </div>
+
+          </div>
         </section>
 
         <section id="experiencia" class="section">
           <h2 class="section-title reveal">Experiencia</h2>
           <div class="card-grid">
 
-            <div class="card reveal" data-tilt data-tilt-max="3" data-tilt-glare data-tilt-max-glare="0.1">
+            <div class="card reveal">
               <div class="card-header">
                 <span class="card-meta">Incorporación Inmediata Disponible</span>
                 <h3>Técnico de Soporte IT</h3>
@@ -691,7 +617,7 @@
               </ul>
             </div>
 
-            <div class="card reveal" data-tilt data-tilt-max="3" data-tilt-glare data-tilt-max-glare="0.1">
+            <div class="card reveal">
               <div class="card-header">
                 <span class="card-meta">Prácticas FCT</span>
                 <h3>Técnico de Soporte IT</h3>
@@ -716,18 +642,18 @@
   
   <div class="card-grid">
     
-    <div class="card reveal" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
+    <div class="card reveal">
       <div class="card-meta">2019 - 2024</div>
       <h3>Educación Secundaria Obligatoria</h3>
       <p class="card-desc">Educación Secundaria Obligatoria.</p>
     </div>
 
-    <div class="card reveal" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
+    <div class="card reveal">
       <div class="card-meta">2024 - 2026</div>
       <h3>CFGM Sistemas Microinformáticos y Redes</h3>
       <p class="card-desc">Formación profesional de Grado Medio — Título obtenido.</p>
     </div>
-    <div class="card reveal" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
+    <div class="card reveal">
       <div class="card-meta">2026 - 2028</div>
       <h3>CFGS Desarrollo de Aplicaciones Web</h3>
       <p class="card-desc">Formación profesional de Grado Superior</p>
@@ -737,7 +663,7 @@
           <details class="reveal mt-2">
             <summary>Ver cursos y certificaciones complementarias</summary>
             <div class="card-grid mt-1-5">
-              <div class="card" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
+              <div class="card">
                 <div class="card-meta">Formación Bilib</div>
                 <h3>Sistemas Operativos</h3>
                 <ul class="list-spaced">
@@ -746,7 +672,7 @@
                 </ul>
               </div>
 
-              <div class="card" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
+              <div class="card">
                 <div class="card-meta">Formación Midudev</div>
                 <h3>Desarrollo y Tecnologías Web</h3>
                 <ul class="list-spaced">
@@ -766,7 +692,7 @@
           <h2 class="section-title reveal">Proyectos Personales</h2>
           <div class="card-grid grid-1">
             
-            <div class="card reveal" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
+            <div class="card reveal">
               <div class="card-meta">Desarrollo Full-Stack / Lua / JS</div>
               <h3>Sistema Avanzado de Personalización de Objetos en Fivem</h3>
               <p class="card-text-justified">
@@ -869,7 +795,7 @@
 
         <section id="contacto-form" class="section mt-3">
           <h2 class="section-title reveal">Contacto</h2>
-          <div class="card reveal contact-card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
+          <div class="card reveal contact-card">
             
             <form action="https://formspree.io/f/xkoqloez" method="POST" class="contact-form" id="contact-form">
               <div class="form-group">
