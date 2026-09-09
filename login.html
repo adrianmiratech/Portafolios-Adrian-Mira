@@ -87,10 +87,11 @@
     <h1>Acceso privado</h1>
     <p>Panel de administración del portfolio.</p>
     <form id="login-form">
-      <input type="password" id="password" name="password" placeholder="Contraseña" required autofocus autocomplete="current-password">
+      <input type="text" id="username" name="username" placeholder="Usuario" required autofocus autocomplete="username">
+      <input type="password" id="password" name="password" placeholder="Contraseña" required autocomplete="current-password">
       <button type="submit" id="login-btn">Entrar</button>
     </form>
-    <p class="error" id="login-error" hidden>Contraseña incorrecta.</p>
+    <p class="error" id="login-error" hidden>Usuario o contraseña incorrectos.</p>
     <a href="/" class="back-link">← Volver al portfolio</a>
   </div>
 
@@ -109,7 +110,10 @@
         const res = await fetch('/api/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password: document.getElementById('password').value })
+          body: JSON.stringify({
+            username: document.getElementById('username').value,
+            password: document.getElementById('password').value
+          })
         });
 
         if (res.ok) {

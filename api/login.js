@@ -13,21 +13,25 @@ export default async function handler(req, res) {
     return;
   }
 
-  const expected = process.env.ADMIN_PASSWORD;
+  const expectedUsername = process.env.ADMIN_USERNAME;
+  const expectedPassword = process.env.ADMIN_PASSWORD;
   const secret = process.env.SESSION_SECRET;
 
-  if (!expected || !secret) {
+  if (!expectedUsername || !expectedPassword || !secret) {
     res.status(500).json({ error: "El servidor no tiene configuradas las credenciales de administración" });
     return;
   }
 
+  const username = req.body && typeof req.body.username === "string" ? req.body.username : "";
   const password = req.body && typeof req.body.password === "string" ? req.body.password : "";
-  const valid = timingSafeEqual(password, expected);
 
-  if (!valid) {
+  const validUsername = timingSafeEqual(username, expectedUsername);
+  const validPassword = timingSafeEqual(password, expectedPassword);
+
+  if (!validUsername || !validPassword) {
     // Pequeño retardo para dificultar ataques de fuerza bruta.
     await new Promise((resolve) => setTimeout(resolve, 500));
-    res.status(401).json({ error: "Contraseña incorrecta" });
+    res.status(401).json({ error: "Usuario o contraseña incorrectos" });
     return;
   }
 
