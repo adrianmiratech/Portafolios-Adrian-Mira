@@ -128,7 +128,6 @@
         .project-list { color: var(--muted); font-size: 0.9rem; margin-top: 1rem; padding-left: 1.2rem; text-align: left; }
         .skills-project { margin-bottom: 0; gap: 0.5rem; margin-top: 1.5rem; }
         .skill-tag-sm { font-size: 0.75rem; padding: 0.2rem 0.6rem; }
-        .skills-title { color: var(--text); font-size: 1.2rem; margin-bottom: 1rem; }
         .contact-card { max-width: 600px; margin: 0 auto; }
 
         /* ANIMACIONES CSS NATIVAS */
@@ -238,13 +237,12 @@
         .type-cursor { display: inline-block; width: 3px; height: 1.2rem; background: var(--accent); animation: blink 1s infinite; margin-left: 2px; vertical-align: middle;}
         @keyframes blink { 50% { opacity: 0; } }
 
-        .hero-text { 
-            color: var(--muted); 
-            font-size: 1.15rem; 
-            line-height: 1.7; 
-            margin: 1.5rem 0; 
-            text-align: justify; 
-            text-justify: inter-word; 
+        .hero-text {
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 1.25rem 0;
+            max-width: 46ch;
         }
 
         .hero-card {
@@ -259,7 +257,7 @@
         .hero-card > * { transform: translateZ(30px); }
 
         /* BOTÓN DE DESCARGA DE CV */
-        .btn-download-cv {
+        .btn-hero-primary {
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
@@ -275,15 +273,19 @@
             will-change: transform;
         }
 
-        .btn-download-cv:hover {
+        .btn-hero-primary:hover {
             background: var(--accent);
             color: white;
             box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
         }
 
         .cv-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        .cv-view-link { display: inline-block; color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+        .cv-view-link:hover { color: var(--accent); }
 
-        .services-intro strong { color: var(--text); }
+        .services-lead { color: var(--muted); font-size: 1rem; max-width: 60ch; }
+        .services-lead strong { color: var(--text); }
+        .service-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
 
         /* BLOQUES COLAPSABLES PARA REDUCIR LA DENSIDAD DE INFORMACIÓN */
         summary {
@@ -308,7 +310,7 @@
           border-style: dashed;
         }
 
-        .btn-view-cv {
+        .btn-hero-secondary {
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
@@ -324,7 +326,7 @@
             will-change: transform;
         }
 
-        .btn-view-cv:hover {
+        .btn-hero-secondary:hover {
             color: var(--text);
             border-color: var(--accent);
         }
@@ -366,18 +368,12 @@
         .card-header { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
         .hours-badge { display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; padding: 0.3rem 0.8rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(99, 102, 241, 0.3); margin-bottom: 0.8rem; }
         .card-subtitle { color: var(--text); font-weight: 500; font-size: 0.95rem; margin: 0; }
-        .card-text-justified { margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6; text-align: justify; text-justify: inter-word; }
+        .card-text-justified { margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
 
         /* LISTAS PARA HERRAMIENTAS Y HABILIDADES */
         .skills-container { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; }
         .skill-tag { background: rgba(99, 102, 241, 0.1); color: var(--text); border: 1px solid var(--accent); padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.9rem; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .skill-tag:hover { background: rgba(99, 102, 241, 0.2); transform: translateY(-5px) scale(1.05); box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3); }
-
-        .tools-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; padding: 0; }
-        .tool-item { display: flex; align-items: center; gap: 1rem; background: var(--card-bg); border: 1px solid var(--border); padding: 1.2rem; border-radius: var(--radius); transition: all 0.3s; }
-        .tool-item:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.3); transform: translateX(5px); }
-        .item-icon { font-size: 1.5rem; }
-        .tool-name strong { display: block; color: var(--text); }
 
         /* ESTILOS PARA PROYECTOS */
         .btn-project { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.2rem; padding: 0.5rem 1rem; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 0.4rem; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: all 0.3s ease; }
@@ -446,7 +442,7 @@
         .footer-social { display: flex; align-items: center; gap: 1rem; }
         .footer-social a { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 500; transition: color 0.3s; }
         .footer-social a:hover { color: var(--accent); }
-        .footer-social svg { width: 15px; height: 15px; fill: currentColor; }
+        .footer-social svg { width: 18px; height: 18px; fill: currentColor; }
 
         /* RESPONSIVO */
         @media (max-width: 768px) {
@@ -505,23 +501,13 @@
                   <span id="typewriter-text"></span><span class="type-cursor"></span>
               </div>
 
-              <p class="hero-text">Técnico SMR titulado con experiencia real en soporte IT, gestión de garantías y resolución de incidencias de hardware y software. Formado en redes TCP/IP, administración de sistemas Linux/Windows y desarrollo web, con disponibilidad inmediata y proyección hacia la administración de sistemas y la ciberseguridad.</p>
-
-              <div class="skills-container mt-1-5">
-                  <span class="skill-tag">Disponibilidad para viajar</span>
-                  <span class="skill-tag">Habilidades comunicativas</span>
-                  <span class="skill-tag">Trabajo en equipo</span>
-                  <span class="skill-tag">Incorporación inmediata</span>
-              </div>
+              <p class="hero-text">Técnico SMR con experiencia real en soporte IT, y desarrollador web con disponibilidad para proyectos freelance. Formado en redes, sistemas Linux/Windows y desarrollo web moderno.</p>
 
               <div class="cv-actions mt-1-5">
-                <a href="CV_Adrian_Mira.pdf" download="CV_Adrian_Mira.pdf" class="btn-download-cv magnetic-btn">
-                    <span style="font-size: 1.2rem;">📄</span> Descargar CV en PDF
-                </a>
-                <a href="CV_Adrian_Mira.pdf" target="_blank" rel="noopener noreferrer" class="btn-view-cv magnetic-btn">
-                    <span style="font-size: 1.2rem;">👁️</span> Ver CV
-                </a>
+                <a href="#servicios" class="btn-hero-primary magnetic-btn">Ver mis servicios</a>
+                <a href="CV_Adrian_Mira.pdf" download="CV_Adrian_Mira.pdf" class="btn-hero-secondary magnetic-btn">Descargar CV</a>
               </div>
+              <a href="CV_Adrian_Mira.pdf" target="_blank" rel="noopener noreferrer" class="cv-view-link mt-0-5">Ver CV online, sin descargar →</a>
             </div>
             
             <aside class="hero-card contact-info animate-hero-right" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
@@ -565,37 +551,31 @@
         <section id="servicios" class="section mt-3">
           <h2 class="section-title reveal">Servicios como Programador</h2>
 
-          <div class="card reveal services-intro">
-            <p class="card-text-justified mb-0-5">
-              Desarrollo landings, portfolios y sitios a medida para negocios y comunidades online. Estudio <strong>CFGS DAW</strong> ahora y <strong>CFGS DAM</strong> después, para cubrir también desarrollo de escritorio y móvil.
-            </p>
-            <a href="#contacto-form" class="btn-project btn-project-solid mt-1-5">Hablemos de tu proyecto →</a>
-          </div>
+          <p class="services-lead reveal">Desarrollo landings, portfolios y sitios a medida para negocios y comunidades online. Estudio <strong>CFGS DAW</strong> ahora y <strong>CFGS DAM</strong> después, para cubrir también desarrollo de escritorio y móvil.</p>
 
           <div class="card-grid mt-1-5">
 
             <div class="card reveal">
-              <div class="card-meta">Landing de Reclutamiento</div>
-              <h3>SAED</h3>
-              <p class="card-desc mt-0-5">Web de reclutamiento para una comunidad de roleplay en FiveM.</p>
-              <a href="https://saed-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+              <div class="service-icon">🌐</div>
+              <h3>Webs y Landing Pages</h3>
+              <p class="card-desc mt-0-5">Sitios a medida, rápidos y responsive: portfolios, landings de reclutamiento y páginas de presentación para negocios.</p>
             </div>
 
             <div class="card reveal">
-              <div class="card-meta">Web de Comunidad</div>
-              <h3>Old State RP</h3>
-              <p class="card-desc mt-0-5">Comunidad de roleplay con panel, login de Discord y tienda.</p>
-              <a href="https://oldstate.sub-yorkhost.fr/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+              <div class="service-icon">🎮</div>
+              <h3>Webs para Comunidades</h3>
+              <p class="card-desc mt-0-5">Sitios para comunidades online: normativa, paneles con login (Discord y otros) y tiendas integradas.</p>
             </div>
 
             <div class="card reveal">
-              <div class="card-meta">Portfolio Profesional</div>
-              <h3>Luis Mira</h3>
-              <p class="card-desc mt-0-5">Portfolio de un locutor de voz en off, con demos y contacto.</p>
-              <a href="https://luismiralavozenoff.com/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+              <div class="service-icon">🛠️</div>
+              <h3>Soporte y Mantenimiento</h3>
+              <p class="card-desc mt-0-5">Mantenimiento web y soporte técnico continuo, apoyado en mi experiencia como técnico de sistemas.</p>
             </div>
 
           </div>
+
+          <a href="#contacto-form" class="btn-project btn-project-solid mt-2">Hablemos de tu proyecto →</a>
         </section>
 
         <section id="experiencia" class="section">
@@ -689,36 +669,46 @@
         </section>
 
         <section id="proyectos" class="section mt-3">
-          <h2 class="section-title reveal">Proyectos Personales</h2>
-          <div class="card-grid grid-1">
-            
+          <h2 class="section-title reveal">Proyectos</h2>
+          <div class="card-grid">
+
             <div class="card reveal">
-              <div class="card-meta">Desarrollo Full-Stack / Lua / JS</div>
-              <h3>Sistema Avanzado de Personalización de Objetos en Fivem</h3>
-              <p class="card-text-justified">
-                Desarrollo de un ecosistema compuesto por dos recursos interconectados (`nebula_personalizacion` y `nebula_imghost`) para servidores de Roleplay. Este sistema soluciona el problema de depender de enlaces externos para las imágenes dentro del juego, permitiendo una inmersión completa al simular tiendas de diseño reales.
-              </p>
+              <div class="card-meta">Landing de Reclutamiento</div>
+              <h3>SAED</h3>
+              <p class="card-desc mt-0-5">Web de reclutamiento para una comunidad de roleplay en FiveM.</p>
+              <a href="https://saed-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+            </div>
+
+            <div class="card reveal">
+              <div class="card-meta">Web de Comunidad</div>
+              <h3>Old State RP</h3>
+              <p class="card-desc mt-0-5">Comunidad de roleplay con panel, login de Discord y tienda.</p>
+              <a href="https://oldstate.sub-yorkhost.fr/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+            </div>
+
+            <div class="card reveal">
+              <div class="card-meta">Portfolio Profesional</div>
+              <h3>Luis Mira</h3>
+              <p class="card-desc mt-0-5">Portfolio de un locutor de voz en off, con demos y contacto.</p>
+              <a href="https://luismiralavozenoff.com/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+            </div>
+
+            <div class="card reveal">
+              <div class="card-meta">Full-Stack · Lua / JS</div>
+              <h3>Personalización de Objetos en FiveM</h3>
+              <p class="card-desc mt-0-5">Sistema con dos recursos interconectados para evitar depender de enlaces externos de imágenes dentro del juego.</p>
 
               <details class="mt-1-5">
                 <summary>Ver detalles técnicos</summary>
                 <ul class="project-list">
-                  <li class="mb-0-5"><strong>Microservicio NUI (`nebula_imghost`):</strong> Implementación de una interfaz gráfica (HTML/JS) que intercepta el portapapeles (Ctrl+V). Utiliza un <code>&lt;canvas&gt;</code> invisible para redimensionar dinámicamente la imagen y codificarla a Base64 WebP, optimizando drásticamente la carga de la base de datos.</li>
-                  <li class="mb-0-5"><strong>Backend y Lógica (`nebula_personalizacion`):</strong> Script en Lua conectado a MySQL. Gestiona permisos dinámicos por rango de trabajo, creación de zonas de interacción (Raycasting con <code>ox_target</code>), consumo de inventario y un panel de administración para aprobar/denegar diseños.</li>
-                  <li class="mb-0-5"><strong>Modo Developer e Integración:</strong> El script incluye un entorno de desarrollo estructurado que separa la administración técnica del rol de los jugadores (IC), manteniendo el panel de monitoreo activo tras reinicios y enviando logs detallados del admin menu de forma invisible para los usuarios.</li>
-                  <li><strong>Intercomunicación:</strong> Uso avanzado de <code>exports</code> y <code>NUICallbacks</code> para asegurar la comunicación fluida y segura entre la interfaz web asíncrona y la lógica del servidor.</li>
+                  <li class="mb-0-5"><strong>Microservicio NUI:</strong> interfaz HTML/JS que intercepta el portapapeles (Ctrl+V) y redimensiona/codifica la imagen a Base64 WebP con un <code>&lt;canvas&gt;</code> invisible.</li>
+                  <li class="mb-0-5"><strong>Backend en Lua + MySQL:</strong> permisos por rango, zonas de interacción (raycasting), consumo de inventario y panel de administración.</li>
+                  <li><strong>Intercomunicación:</strong> <code>exports</code> y <code>NUICallbacks</code> entre la interfaz web y la lógica del servidor.</li>
                 </ul>
               </details>
 
-              <div class="skills-container skills-project mt-1-5">
-                <span class="skill-tag skill-tag-sm">Lua</span>
-                <span class="skill-tag skill-tag-sm">JavaScript</span>  
-                <span class="skill-tag skill-tag-sm">HTML5</span>
-                <span class="skill-tag skill-tag-sm">CSS</span>
-                <span class="skill-tag skill-tag-sm">MySQL</span>
-              </div>
-              
-              <a href="https://github.com/adrianmiratech/Portafolios-Adrian-Mira/tree/main/nebula_personalizacion" target="_blank" rel="noopener noreferrer" class="btn-project">
-                Ver repositorios en GitHub ↗
+              <a href="https://github.com/adrianmiratech/Portafolios-Adrian-Mira/tree/main/nebula_personalizacion" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">
+                Ver código ↗
               </a>
             </div>
 
@@ -726,70 +716,22 @@
         </section>
 
         <section id="habilidades" class="section mt-3">
-          <h2 class="section-title reveal">Habilidades Técnicas y Herramientas</h2>
-          
-          <h3 class="reveal skills-title">Áreas de Conocimiento</h3>
+          <h2 class="section-title reveal">Habilidades y Herramientas</h2>
+
           <div class="skills-container reveal">
-            <span class="skill-tag">Desarrollo Full-Stack Junior</span>
-            <span class="skill-tag">Gestión de Bases de Datos</span>
-            <span class="skill-tag">Sistemas Operativos</span>
-            <span class="skill-tag">Virtualización de Sistemas</span>
-            <span class="skill-tag">Configuración de Redes Locales</span>
-            <span class="skill-tag">Servicios en Red</span>
+            <span class="skill-tag">TCP/IP · DNS/DHCP</span>
             <span class="skill-tag">Active Directory (Lab)</span>
-            <span class="skill-tag">Mantenimiento Informático</span>
+            <span class="skill-tag">Kali Linux</span>
+            <span class="skill-tag">VMware Workstation</span>
+            <span class="skill-tag">Cisco Packet Tracer</span>
+            <span class="skill-tag">Wireshark</span>
+            <span class="skill-tag">XAMPP / MySQL</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">NetBeans / VS Code</span>
+            <span class="skill-tag">TeamViewer / AnyDesk</span>
             <span class="skill-tag">Seguridad Informática</span>
-            <span class="skill-tag">Kali Linux (Básico)</span>
-            <span class="skill-tag">DNS / DHCP</span>
-            <span class="skill-tag">Copias de Seguridad y Respaldo</span>
             <span class="skill-tag">Soporte Técnico (Helpdesk)</span>
-            <span class="skill-tag">Git (Básico)</span>
             <span class="skill-tag">Microsoft 365 / Google Workspace</span>
-          </div>
-
-          <h3 class="reveal skills-title mt-2">Software y Herramientas</h3>
-          <div class="tools-list">
-            
-            <div class="tool-item reveal">
-              <span class="item-icon">💻</span>
-              <div class="tool-name"><strong>VMware Workstation Pro</strong></div>
-            </div>
-
-            <div class="tool-item reveal">
-              <span class="item-icon">🌐</span>
-              <div class="tool-name"><strong>Cisco Packet Tracer</strong></div>
-            </div>
-
-            <div class="tool-item reveal">
-              <span class="item-icon">🐘</span>
-              <div class="tool-name"><strong>XAMPP / MySQL</strong></div>
-            </div>
-
-            <div class="tool-item reveal">
-              <span class="item-icon">📡</span>
-              <div class="tool-name"><strong>Wireshark</strong></div>
-            </div>
-
-            <div class="tool-item reveal">
-              <span class="item-icon">☕</span>
-              <div class="tool-name"><strong>NetBeans / VS Code</strong></div>
-            </div>
-
-            <div class="tool-item reveal">
-              <span class="item-icon">🤝</span>
-              <div class="tool-name"><strong>TeamViewer / Anydesk</strong></div>
-            </div>
-
-            <div class="tool-item reveal">
-              <span class="item-icon">🐉</span>
-              <div class="tool-name"><strong>Kali Linux</strong></div>
-            </div>
-
-            <div class="tool-item reveal">
-              <span class="item-icon">🔧</span>
-              <div class="tool-name"><strong>Git</strong></div>
-            </div>
-
           </div>
         </section>
 
@@ -1070,14 +1012,19 @@
 
             sendTrack(window.location.pathname);
 
-            const cvDownloadLink = document.querySelector('.btn-download-cv');
+            const cvDownloadLink = document.querySelector('a[download]');
             if (cvDownloadLink) {
                 cvDownloadLink.addEventListener('click', () => sendTrack('/cv-download'));
             }
 
-            const cvViewLink = document.querySelector('.btn-view-cv');
+            const cvViewLink = document.querySelector('.cv-view-link');
             if (cvViewLink) {
                 cvViewLink.addEventListener('click', () => sendTrack('/cv-view'));
+            }
+
+            const servicesCta = document.querySelector('a[href="#servicios"].btn-hero-primary');
+            if (servicesCta) {
+                servicesCta.addEventListener('click', () => sendTrack('/hero-servicios-cta'));
             }
 
         });
