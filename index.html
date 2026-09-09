@@ -7,23 +7,44 @@
     <title>Adrián Mira | Técnico SMR</title>
     
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <link rel="canonical" href="https://portafolios-adrianmira.vercel.app/">
+    <meta name="theme-color" content="#030712">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
     <meta property="og:title" content="Adrián Mira | Técnico SMR">
     <meta property="og:description" content="Portafolio profesional de Adrián Mira. Sistemas, Redes y Desarrollo Web.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://portafolios-adrianmira.vercel.app/">
     <meta property="og:image" content="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
     
     <style>
         /* VARIABLES MODERNAS */
         :root {
           --bg-color: #030712;
+          --bg-glow-1: #1e1b4b;
+          --bg-glow-2: #0f172a;
           --accent: #6366f1;
           --accent-hover: #4f46e5;
           --text: #f9fafb;
           --muted: #9ca3af;
           --card-bg: rgba(17, 24, 39, 0.7);
+          --input-bg: rgba(3, 7, 18, 0.5);
           --border: rgba(255, 255, 255, 0.1);
           --radius: 1rem;
           --max-width: 1000px;
+        }
+
+        [data-theme="light"] {
+          --bg-color: #f3f4f6;
+          --bg-glow-1: #c7d2fe;
+          --bg-glow-2: #e0e7ff;
+          --accent: #4f46e5;
+          --accent-hover: #4338ca;
+          --text: #111827;
+          --muted: #4b5563;
+          --card-bg: rgba(255, 255, 255, 0.75);
+          --input-bg: rgba(255, 255, 255, 0.6);
+          --border: rgba(17, 24, 39, 0.1);
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -33,12 +54,45 @@
           margin: 0;
           font-family: 'Inter', system-ui, -apple-system, sans-serif;
           background-color: var(--bg-color);
-          background-image: 
-            radial-gradient(circle at 50% -20%, #1e1b4b 0%, transparent 50%),
-            radial-gradient(circle at 0% 100%, #0f172a 0%, transparent 40%);
+          background-image:
+            radial-gradient(circle at 50% -20%, var(--bg-glow-1) 0%, transparent 50%),
+            radial-gradient(circle at 0% 100%, var(--bg-glow-2) 0%, transparent 40%);
           color: var(--text);
           line-height: 1.5;
           overflow-x: hidden;
+          transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ENLACE DE SALTO PARA ACCESIBILIDAD */
+        .skip-link {
+          position: absolute;
+          top: -100px;
+          left: 1rem;
+          z-index: 10000;
+          background: var(--accent);
+          color: white;
+          padding: 0.7rem 1.2rem;
+          border-radius: 0.5rem;
+          text-decoration: none;
+          font-weight: 600;
+          transition: top 0.2s ease;
+        }
+        .skip-link:focus { top: 1rem; }
+
+        /* RESPETO A PREFERENCIAS DE MOVIMIENTO REDUCIDO */
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; cursor: auto; }
+          .cursor-dot, .cursor-outline { display: none; }
+          .reveal { opacity: 1; transform: none; transition: none; }
+          .animate-header, .animate-hero-left, .animate-hero-right { animation: none; }
+          .hero-dot, .type-cursor { animation: none; }
+          * { scroll-behavior: auto !important; }
+        }
+
+        /* CURSOR NATIVO EN DISPOSITIVOS TÁCTILES */
+        @media (pointer: coarse) {
+          html, a, button, input, textarea { cursor: auto !important; }
+          .cursor-dot, .cursor-outline { display: none; }
         }
 
         /* CLASES UTILITARIAS */
@@ -283,11 +337,54 @@
         .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
         .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
         .form-group label { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
-        .form-group input, .form-group textarea { background: rgba(3, 7, 18, 0.5); border: 1px solid var(--border); padding: 0.8rem 1rem; border-radius: 0.5rem; color: var(--text); font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s, box-shadow 0.3s; cursor: none; }
+        .form-group input, .form-group textarea { background: var(--input-bg); border: 1px solid var(--border); padding: 0.8rem 1rem; border-radius: 0.5rem; color: var(--text); font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s, box-shadow 0.3s; cursor: none; }
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2); }
-        
+
         .btn-submit { background: var(--accent); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 0.5rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s, transform 0.2s; margin-top: 0.5rem; cursor: none; }
         .btn-submit:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .form-feedback {
+          display: none; padding: 0.8rem 1rem; border-radius: 0.5rem; font-size: 0.9rem; font-weight: 500;
+        }
+        .form-feedback.visible { display: block; }
+        .form-feedback.success { background: rgba(34, 197, 94, 0.12); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.4); }
+        .form-feedback.error { background: rgba(239, 68, 68, 0.12); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+        /* BARRA DE PROGRESO DE SCROLL */
+        .scroll-progress {
+          position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+          background: var(--accent); z-index: 1000; transition: width 0.1s ease-out;
+        }
+
+        /* SELECTOR DE TEMA */
+        .theme-toggle {
+          background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
+          width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+          font-size: 1rem; cursor: none; transition: transform 0.3s, border-color 0.3s;
+        }
+        .theme-toggle:hover { border-color: var(--accent); transform: rotate(15deg); }
+
+        .header-inner { gap: 1rem; }
+        .header-actions { display: flex; align-items: center; gap: 1rem; }
+
+        .main-nav a.active { color: var(--accent); }
+
+        /* BOTÓN VOLVER ARRIBA */
+        .back-to-top {
+          position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+          width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border);
+          background: var(--accent); color: white; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+          cursor: none; opacity: 0; pointer-events: none; transform: translateY(20px);
+          transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s;
+          box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+        .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .back-to-top:hover { background: var(--accent-hover); }
+
+        /* COPIADO DE EMAIL */
+        .copy-hint { font-size: 0.7rem; color: var(--accent); margin-left: 0.4rem; opacity: 0; transition: opacity 0.2s; }
+        .copy-hint.visible { opacity: 1; }
 
         /* FOOTER MEJORADO */
         footer { border-top: 1px solid var(--border); padding: 2.5rem 0; margin-top: 4rem; background: rgba(3, 7, 18, 0.4); }
@@ -314,10 +411,15 @@
           .footer-social { justify-content: center; margin-top: 0.5rem; }
           html, a, button, input, textarea { cursor: auto !important; }
           .cursor-dot, .cursor-outline { display: none; }
+          .header-inner { flex-wrap: wrap; justify-content: center; }
+          .back-to-top { width: 42px; height: 42px; bottom: 1rem; right: 1rem; }
         }
     </style>
 </head>
 <body>
+
+    <a href="#main-content" class="skip-link">Saltar al contenido</a>
+    <div class="scroll-progress"></div>
 
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
@@ -335,10 +437,13 @@
             <li><a href="#contacto-form">Contacto</a></li>
           </ul>
         </nav>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">🌙</button>
+        </div>
       </div>
     </header>
 
-    <main class="container">
+    <main class="container" id="main-content">
         
         <section id="perfil" class="hero">
           <div class="hero-grid">
@@ -362,7 +467,7 @@
                   <span class="skill-tag">Incorporación inmediata</span>
               </div>
 
-              <a href="https://portafolios-adrianmira.vercel.app/CV_Adrian_Mira.pdf" target="_blank" rel="noopener noreferrer" class="btn-download-cv magnetic-btn mt-1-5">
+              <a href="CV_Adrian_Mira.pdf" download="CV_Adrian_Mira.pdf" class="btn-download-cv magnetic-btn mt-1-5">
                   <span style="font-size: 1.2rem;">📄</span> Descargar CV en PDF
               </a>
             </div>
@@ -381,7 +486,9 @@
                   <div class="contact-icon">✉️</div>
                   <div class="contact-details">
                     <strong>Email</strong>
-                    <a href="mailto:mirasanchezadrian@gmail.com">mirasanchezadrian@gmail.com</a>
+                    <span>
+                      <a href="mailto:mirasanchezadrian@gmail.com" id="email-link">mirasanchezadrian@gmail.com</a><span class="copy-hint" id="copy-hint">¡Copiado!</span>
+                    </span>
                   </div>
                 </li>
                 <li>
@@ -438,10 +545,8 @@
       <h3>CFGS Desarrollo de Aplicaciones Web</h3>
       <p class="card-desc">Formación profesional de Grado Superior</p>
     </div>
-  </div> </section> 
-    
-  </div> </section>
-          
+  </div>
+
           <h2 class="section-title reveal mt-3">Cursos y Certificaciones</h2>
           <div class="card-grid">
             <div class="card reveal" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
@@ -494,7 +599,7 @@
                 <span class="skill-tag skill-tag-sm">MySQL</span>
               </div>
               
-              <a href="https://github.com/Pletesote/Portafolios-Adrian-Mira/tree/main/nebula_personalizacion" target="_blank" rel="noopener noreferrer" class="btn-project">
+              <a href="https://github.com/adrianmiratech/Portafolios-Adrian-Mira/tree/main/nebula_personalizacion" target="_blank" rel="noopener noreferrer" class="btn-project">
                 Ver repositorios en GitHub ↗
               </a>
             </div>
@@ -561,7 +666,7 @@
           <h2 class="section-title reveal">Contacto</h2>
           <div class="card reveal contact-card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
             
-            <form action="https://formspree.io/f/xkoqloez" method="POST" class="contact-form">
+            <form action="https://formspree.io/f/xkoqloez" method="POST" class="contact-form" id="contact-form">
               <div class="form-group">
                 <label for="name">Nombre</label>
                 <input type="text" id="name" name="name" required placeholder="Tu nombre o empresa">
@@ -574,13 +679,16 @@
                 <label for="message">Mensaje</label>
                 <textarea id="message" name="message" rows="4" required placeholder="¿En qué te puedo ayudar?"></textarea>
               </div>
-              <button type="submit" class="btn-submit">Enviar Mensaje</button>
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+              <button type="submit" class="btn-submit" id="form-submit-btn">Enviar Mensaje</button>
             </form>
-            
+
           </div>
         </section>
 
     </main>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Volver arriba" title="Volver arriba">↑</button>
 
     <footer>
       <div class="container footer-inner reveal">
@@ -701,7 +809,130 @@
                     btn.style.transform = "translate(0px, 0px)";
                 });
             });
-            
+
+            // 5. SELECTOR DE TEMA CLARO/OSCURO
+            const themeToggle = document.getElementById('theme-toggle');
+            const root = document.documentElement;
+            const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            let storedTheme = null;
+            try { storedTheme = localStorage.getItem('theme'); } catch (e) {}
+            const initialTheme = storedTheme || (prefersLight ? 'light' : 'dark');
+
+            function applyTheme(theme) {
+                if (theme === 'light') {
+                    root.setAttribute('data-theme', 'light');
+                    themeToggle.textContent = '☀️';
+                } else {
+                    root.removeAttribute('data-theme');
+                    themeToggle.textContent = '🌙';
+                }
+            }
+
+            applyTheme(initialTheme);
+
+            themeToggle.addEventListener('click', function() {
+                const isLight = root.getAttribute('data-theme') === 'light';
+                const newTheme = isLight ? 'dark' : 'light';
+                applyTheme(newTheme);
+                try { localStorage.setItem('theme', newTheme); } catch (e) {}
+            });
+
+            // 6. BARRA DE PROGRESO DE SCROLL
+            const scrollProgress = document.querySelector('.scroll-progress');
+            function updateScrollProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                scrollProgress.style.width = percent + '%';
+            }
+
+            // 7. BOTÓN VOLVER ARRIBA
+            const backToTop = document.getElementById('back-to-top');
+            function updateBackToTop() {
+                if (window.scrollY > 400) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            window.addEventListener('scroll', function() {
+                updateScrollProgress();
+                updateBackToTop();
+            });
+            updateScrollProgress();
+            updateBackToTop();
+
+            // 8. RESALTADO DE SECCIÓN ACTIVA EN EL MENÚ (SCROLLSPY)
+            const navLinks = document.querySelectorAll('.main-nav a[href^="#"]');
+            const sections = Array.from(navLinks)
+                .map(link => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+
+            const spyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const link = document.querySelector(`.main-nav a[href="#${entry.target.id}"]`);
+                    if (!link) return;
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    }
+                });
+            }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+            sections.forEach(section => spyObserver.observe(section));
+
+            // 9. COPIAR EMAIL AL PORTAPAPELES
+            const emailLink = document.getElementById('email-link');
+            const copyHint = document.getElementById('copy-hint');
+            if (emailLink) {
+                emailLink.addEventListener('click', function(e) {
+                    if (!navigator.clipboard) return;
+                    e.preventDefault();
+                    navigator.clipboard.writeText(emailLink.textContent.trim()).then(() => {
+                        copyHint.classList.add('visible');
+                        setTimeout(() => copyHint.classList.remove('visible'), 1500);
+                    });
+                });
+            }
+
+            // 10. ENVÍO DEL FORMULARIO DE CONTACTO POR AJAX
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+            const formSubmitBtn = document.getElementById('form-submit-btn');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    formFeedback.className = 'form-feedback';
+                    formSubmitBtn.disabled = true;
+                    formSubmitBtn.textContent = 'Enviando...';
+
+                    fetch(contactForm.action, {
+                        method: 'POST',
+                        body: new FormData(contactForm),
+                        headers: { 'Accept': 'application/json' }
+                    }).then(response => {
+                        if (response.ok) {
+                            formFeedback.textContent = '¡Mensaje enviado correctamente! Te responderé lo antes posible.';
+                            formFeedback.className = 'form-feedback success visible';
+                            contactForm.reset();
+                        } else {
+                            throw new Error('Error en el envío');
+                        }
+                    }).catch(() => {
+                        formFeedback.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente por email.';
+                        formFeedback.className = 'form-feedback error visible';
+                    }).finally(() => {
+                        formSubmitBtn.disabled = false;
+                        formSubmitBtn.textContent = 'Enviar Mensaje';
+                    });
+                });
+            }
+
         });
     </script>
 
