@@ -417,6 +417,15 @@
         }
         .theme-toggle:hover { border-color: var(--accent); transform: rotate(15deg); }
 
+        /* SELECTOR DE IDIOMA */
+        .lang-select {
+          background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
+          height: 36px; border-radius: 1rem; padding: 0 0.6rem;
+          font-size: 0.85rem; cursor: pointer; transition: border-color 0.3s;
+        }
+        .lang-select:hover { border-color: var(--accent); }
+        .lang-select option { background: var(--bg-color); color: var(--text); }
+
         .header-inner { gap: 1rem; }
         .header-actions { display: flex; align-items: center; gap: 1rem; }
 
@@ -433,6 +442,17 @@
         }
         .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .back-to-top:hover { background: var(--accent-hover); }
+
+        /* BOTÓN FLOTANTE DE WHATSAPP */
+        .whatsapp-float {
+          position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 999;
+          width: 52px; height: 52px; border-radius: 50%;
+          background: #25d366; color: white; display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 4px 14px rgba(37, 211, 102, 0.5);
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .whatsapp-float:hover { transform: scale(1.08); box-shadow: 0 6px 18px rgba(37, 211, 102, 0.6); }
+        .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
 
         /* COPIADO DE EMAIL */
         .copy-hint { font-size: 0.7rem; color: var(--accent); margin-left: 0.4rem; opacity: 0; transition: opacity 0.2s; }
@@ -461,6 +481,8 @@
           .footer-social { flex-wrap: wrap; justify-content: center; }
           .header-inner { flex-wrap: wrap; justify-content: center; }
           .back-to-top { width: 42px; height: 42px; bottom: 1rem; right: 1rem; }
+          .whatsapp-float { width: 46px; height: 46px; bottom: 1rem; left: 1rem; }
+          .whatsapp-float svg { width: 24px; height: 24px; }
         }
     </style>
 </head>
@@ -474,16 +496,24 @@
         <div class="site-title"><a href="#">ADRIÁN MIRA</a></div>
         <nav class="main-nav">
           <ul>
-            <li><a href="#perfil">Perfil</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#experiencia">Experiencia</a></li>
-            <li><a href="#formacion">Formación</a></li>
-            <li><a href="#proyectos">Proyectos</a></li>
-            <li><a href="#habilidades">Habilidades</a></li>
-            <li><a href="#contacto-form">Contacto</a></li>
+            <li><a href="#perfil" data-i18n="nav.perfil">Perfil</a></li>
+            <li><a href="#servicios" data-i18n="nav.servicios">Servicios</a></li>
+            <li><a href="#experiencia" data-i18n="nav.experiencia">Experiencia</a></li>
+            <li><a href="#formacion" data-i18n="nav.formacion">Formación</a></li>
+            <li><a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a></li>
+            <li><a href="#habilidades" data-i18n="nav.habilidades">Habilidades</a></li>
+            <li><a href="#contacto-form" data-i18n="nav.contacto">Contacto</a></li>
           </ul>
         </nav>
         <div class="header-actions">
+          <select id="lang-select" class="lang-select" aria-label="Seleccionar idioma / Select language" title="Idioma">
+            <option value="es">🇪🇸 Español</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="it">🇮🇹 Italiano</option>
+          </select>
           <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">🌙</button>
         </div>
       </div>
@@ -496,37 +526,44 @@
             <div class="animate-hero-left">
               <div class="hero-kicker">
                 <span class="hero-dot"></span>
-                <span>Técnico en Sistemas Microinformáticos y Redes</span>
+                <span data-i18n="hero.kicker">Técnico en Sistemas Microinformáticos y Redes</span>
               </div>
-              <h1 class="hero-title">Hola, soy <span>Adrián Mira</span>.</h1>
+              <h1 class="hero-title" data-i18n="hero.greeting">Hola, soy <span>Adrián Mira</span>.</h1>
               
               <div class="typewriter-container">
                   <span id="typewriter-text"></span><span class="type-cursor"></span>
               </div>
 
-              <p class="hero-text">Técnico SMR con experiencia real en soporte IT, y desarrollador web con disponibilidad para proyectos freelance. Formado en redes, sistemas Linux/Windows y desarrollo web moderno.</p>
+              <p class="hero-text" data-i18n="hero.text">Técnico SMR con experiencia real en soporte IT, y desarrollador web con disponibilidad para proyectos freelance. Formado en redes, sistemas Linux/Windows y desarrollo web moderno.</p>
 
               <div class="cv-actions mt-1-5">
-                <a href="#servicios" class="btn-hero-primary magnetic-btn">Ver mis servicios</a>
-                <a href="CV_Adrian_Mira.pdf" download="CV_Adrian_Mira.pdf" class="btn-hero-secondary magnetic-btn">Descargar CV</a>
+                <a href="#servicios" class="btn-hero-primary magnetic-btn" data-i18n="hero.btnServices">Ver mis servicios</a>
+                <a href="CV_Adrian_Mira.pdf" download="CV_Adrian_Mira.pdf" class="btn-hero-secondary magnetic-btn" data-i18n="hero.btnDownload">Descargar CV</a>
               </div>
-              <a href="CV_Adrian_Mira.pdf" target="_blank" rel="noopener noreferrer" class="cv-view-link mt-0-5">Ver CV online, sin descargar →</a>
+              <a href="CV_Adrian_Mira.pdf" target="_blank" rel="noopener noreferrer" class="cv-view-link mt-0-5" data-i18n="hero.viewCv">Ver CV online, sin descargar →</a>
             </div>
             
             <aside class="hero-card contact-info animate-hero-right" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
-              <div class="card-meta mb-1-5">Contacto e Información</div>
+              <div class="card-meta mb-1-5" data-i18n="contact.title">Contacto e Información</div>
               <ul class="contact-list">
                 <li>
                   <div class="contact-icon">📞</div>
                   <div class="contact-details">
-                    <strong>Teléfono</strong>
-                    <span>+34 613 115 536</span>
+                    <strong data-i18n="contact.phone">Teléfono</strong>
+                    <a href="tel:+34613115536">+34 613 115 536</a>
+                  </div>
+                </li>
+                <li>
+                  <div class="contact-icon">💬</div>
+                  <div class="contact-details">
+                    <strong data-i18n="contact.whatsapp">WhatsApp</strong>
+                    <a href="https://wa.me/34613115536?text=Hola%20Adri%C3%A1n%2C%20vengo%20desde%20tu%20portfolio" target="_blank" rel="noopener noreferrer">+34 613 115 536</a>
                   </div>
                 </li>
                 <li>
                   <div class="contact-icon">✉️</div>
                   <div class="contact-details">
-                    <strong>Email</strong>
+                    <strong data-i18n="contact.email">Email</strong>
                     <span>
                       <a href="mailto:mirasanchezadrian@gmail.com" id="email-link">mirasanchezadrian@gmail.com</a><span class="copy-hint" id="copy-hint">¡Copiado!</span>
                     </span>
@@ -535,15 +572,15 @@
                 <li>
                   <div class="contact-icon">📍</div>
                   <div class="contact-details">
-                    <strong>Ubicación</strong>
+                    <strong data-i18n="contact.location">Ubicación</strong>
                     <span>Albacete, Castilla-La Mancha</span>
                   </div>
                 </li>
                 <li>
                   <div class="contact-icon">🗣️</div>
                   <div class="contact-details">
-                    <strong>Idiomas</strong>
-                    <span>Español (Nativo) | Inglés Técnico (B1, en proceso)</span>
+                    <strong data-i18n="contact.languages">Idiomas</strong>
+                    <span data-i18n="contact.languagesValue">Español (Nativo) | Inglés Técnico (B1, en proceso)</span>
                   </div>
                 </li>
               </ul>
@@ -552,119 +589,119 @@
         </section>
 
         <section id="servicios" class="section mt-3">
-          <h2 class="section-title reveal">Servicios como Programador</h2>
+          <h2 class="section-title reveal" data-i18n="services.title">Servicios como Programador</h2>
 
-          <p class="services-lead reveal">Desarrollo landings, portfolios y sitios a medida para negocios y comunidades online. Estudio <strong>CFGS DAW</strong> ahora y <strong>CFGS DAM</strong> después, para cubrir también desarrollo de escritorio y móvil.</p>
+          <p class="services-lead reveal" data-i18n="services.lead">Desarrollo landings, portfolios y sitios a medida para negocios y comunidades online. Estudio <strong>CFGS DAW</strong> ahora y <strong>CFGS DAM</strong> después, para cubrir también desarrollo de escritorio y móvil.</p>
 
           <div class="card-grid mt-2-5">
 
             <div class="card reveal">
               <div class="service-icon">🌐</div>
-              <h3>Webs y Landing Pages</h3>
-              <p class="card-desc mt-0-5">Sitios a medida, rápidos y responsive: portfolios, landings de reclutamiento y páginas de presentación para negocios.</p>
+              <h3 data-i18n="services.card1Title">Webs y Landing Pages</h3>
+              <p class="card-desc mt-0-5" data-i18n="services.card1Desc">Sitios a medida, rápidos y responsive: portfolios, landings de reclutamiento y páginas de presentación para negocios.</p>
             </div>
 
             <div class="card reveal">
               <div class="service-icon">🎮</div>
-              <h3>Webs para Comunidades</h3>
-              <p class="card-desc mt-0-5">Sitios para comunidades online: normativa, paneles con login (Discord y otros) y tiendas integradas.</p>
+              <h3 data-i18n="services.card2Title">Webs para Comunidades</h3>
+              <p class="card-desc mt-0-5" data-i18n="services.card2Desc">Sitios para comunidades online: normativa, paneles con login (Discord y otros) y tiendas integradas.</p>
             </div>
 
             <div class="card reveal">
               <div class="service-icon">🛠️</div>
-              <h3>Soporte y Mantenimiento</h3>
-              <p class="card-desc mt-0-5">Mantenimiento web y soporte técnico continuo, apoyado en mi experiencia como técnico de sistemas.</p>
+              <h3 data-i18n="services.card3Title">Soporte y Mantenimiento</h3>
+              <p class="card-desc mt-0-5" data-i18n="services.card3Desc">Mantenimiento web y soporte técnico continuo, apoyado en mi experiencia como técnico de sistemas.</p>
             </div>
 
           </div>
 
-          <a href="#contacto-form" class="btn-project btn-project-solid mt-2-5">Hablemos de tu proyecto →</a>
+          <a href="#contacto-form" class="btn-project btn-project-solid mt-2-5" data-i18n="services.cta">Hablemos de tu proyecto →</a>
         </section>
 
         <section id="experiencia" class="section mt-3">
-          <h2 class="section-title reveal">Experiencia</h2>
+          <h2 class="section-title reveal" data-i18n="experience.title">Experiencia</h2>
           <div class="card-grid">
 
             <div class="card reveal">
               <div class="card-header">
-                <span class="card-meta">Incorporación Inmediata Disponible</span>
-                <h3>Técnico de Soporte IT</h3>
+                <span class="card-meta" data-i18n="experience.job1Badge">Incorporación Inmediata Disponible</span>
+                <h3 data-i18n="experience.jobTitle">Técnico de Soporte IT</h3>
               </div>
 
               <p class="card-subtitle">Tienda Electrópolis S.L. · Albacete</p>
-              <p class="card-desc mb-0-5">Junio 2026 – Agosto 2026</p>
+              <p class="card-desc mb-0-5" data-i18n="experience.job1Dates">Junio 2026 – Agosto 2026</p>
               <ul class="list-spaced">
-                <li>Gestioné el flujo completo de tickets de soporte técnico cubriendo incidencias de hardware, software y conectividad, priorizando por criticidad y logrando una tasa de resolución en primera llamada superior al 85%.</li>
-                <li>Revisé devoluciones y gestioné garantías con proveedores, asegurando el cumplimiento de plazos y la correcta documentación del fallo.</li>
-                <li>Atendí consultas e incidencias de clientes por mensajería, guiando al usuario paso a paso sin necesidad de desplazamiento.</li>
+                <li data-i18n="experience.job1Bullet1">Gestioné el flujo completo de tickets de soporte técnico cubriendo incidencias de hardware, software y conectividad, priorizando por criticidad y logrando una tasa de resolución en primera llamada superior al 85%.</li>
+                <li data-i18n="experience.job1Bullet2">Revisé devoluciones y gestioné garantías con proveedores, asegurando el cumplimiento de plazos y la correcta documentación del fallo.</li>
+                <li data-i18n="experience.job1Bullet3">Atendí consultas e incidencias de clientes por mensajería, guiando al usuario paso a paso sin necesidad de desplazamiento.</li>
               </ul>
             </div>
 
             <div class="card reveal">
               <div class="card-header">
-                <span class="card-meta">Prácticas FCT</span>
-                <h3>Técnico de Soporte IT</h3>
+                <span class="card-meta" data-i18n="experience.job2Badge">Prácticas FCT</span>
+                <h3 data-i18n="experience.jobTitle">Técnico de Soporte IT</h3>
               </div>
 
               <p class="card-subtitle">Tienda Electrópolis S.L. · Albacete</p>
-              <p class="card-desc mb-0-5">2024 – 2026 · CFGM SMR, 1.er y 2.º año</p>
+              <p class="card-desc mb-0-5" data-i18n="experience.job2Dates">2024 – 2026 · CFGM SMR, 1.er y 2.º año</p>
               <ul class="list-spaced">
-                <li>Gestioné y respondí tickets de soporte técnico progresando de tareas supervisadas a resolución autónoma de incidencias.</li>
-                <li>Revisé devoluciones y tramité garantías de más de 40 equipos a lo largo del ciclo formativo.</li>
-                <li>Configuré y diagnostiqué redes LAN: cableado estructurado, configuración de routers/switches y análisis de tráfico con Wireshark.</li>
+                <li data-i18n="experience.job2Bullet1">Gestioné y respondí tickets de soporte técnico progresando de tareas supervisadas a resolución autónoma de incidencias.</li>
+                <li data-i18n="experience.job2Bullet2">Revisé devoluciones y tramité garantías de más de 40 equipos a lo largo del ciclo formativo.</li>
+                <li data-i18n="experience.job2Bullet3">Configuré y diagnostiqué redes LAN: cableado estructurado, configuración de routers/switches y análisis de tráfico con Wireshark.</li>
               </ul>
               <div class="mt-1-5">
-                <span class="hours-badge">500 Horas</span>
+                <span class="hours-badge" data-i18n="experience.hoursBadge">500 Horas</span>
               </div>
             </div>
 
           </div>
         </section>
 	<section id="formacion" class="section mt-3">
-  <h2 class="section-title reveal">Formación Académica</h2>
+  <h2 class="section-title reveal" data-i18n="education.title">Formación Académica</h2>
   
   <div class="card-grid">
     
     <div class="card reveal">
       <div class="card-meta">2019 - 2024</div>
-      <h3>Educación Secundaria Obligatoria</h3>
-      <p class="card-desc">Educación Secundaria Obligatoria.</p>
+      <h3 data-i18n="education.item1Title">Educación Secundaria Obligatoria</h3>
+      <p class="card-desc" data-i18n="education.item1Desc">Educación Secundaria Obligatoria.</p>
     </div>
 
     <div class="card reveal">
       <div class="card-meta">2024 - 2026</div>
-      <h3>CFGM Sistemas Microinformáticos y Redes</h3>
-      <p class="card-desc">Formación profesional de Grado Medio — Título obtenido.</p>
+      <h3 data-i18n="education.item2Title">CFGM Sistemas Microinformáticos y Redes</h3>
+      <p class="card-desc" data-i18n="education.item2Desc">Formación profesional de Grado Medio — Título obtenido.</p>
     </div>
     <div class="card reveal">
       <div class="card-meta">2026 - 2028</div>
-      <h3>CFGS Desarrollo de Aplicaciones Web</h3>
-      <p class="card-desc">Formación profesional de Grado Superior</p>
+      <h3 data-i18n="education.item3Title">CFGS Desarrollo de Aplicaciones Web</h3>
+      <p class="card-desc" data-i18n="education.item3Desc">Formación profesional de Grado Superior</p>
     </div>
   </div>
 
           <details class="reveal mt-2">
-            <summary>Ver cursos y certificaciones complementarias</summary>
+            <summary data-i18n="education.coursesToggle">Ver cursos y certificaciones complementarias</summary>
             <div class="card-grid mt-1-5">
               <div class="card">
                 <div class="card-meta">Formación Bilib</div>
-                <h3>Sistemas Operativos</h3>
+                <h3 data-i18n="education.course1Title">Sistemas Operativos</h3>
                 <ul class="list-spaced">
-                  <li>Curso de Administración de sistemas Linux.</li>
-                  <li>Curso completo de Ubuntu versión 18.04 LTS.</li>
+                  <li data-i18n="education.course1Item1">Curso de Administración de sistemas Linux.</li>
+                  <li data-i18n="education.course1Item2">Curso completo de Ubuntu versión 18.04 LTS.</li>
                 </ul>
               </div>
 
               <div class="card">
                 <div class="card-meta">Formación Midudev</div>
-                <h3>Desarrollo y Tecnologías Web</h3>
+                <h3 data-i18n="education.course2Title">Desarrollo y Tecnologías Web</h3>
                 <ul class="list-spaced">
-                  <li>Curso de CSS desde Cero.</li>
-                  <li>Introducción a la IA para Developers.</li>
-                  <li>Curso de Astro y Headless CMS.</li>
-                  <li>Curso de Python desde Cero.</li>
-                  <li>Curso de GSAP desde Cero.</li>
-                  <li>Curso de Desarrollo Web con IA.</li>
+                  <li data-i18n="education.course2Item1">Curso de CSS desde Cero.</li>
+                  <li data-i18n="education.course2Item2">Introducción a la IA para Developers.</li>
+                  <li data-i18n="education.course2Item3">Curso de Astro y Headless CMS.</li>
+                  <li data-i18n="education.course2Item4">Curso de Python desde Cero.</li>
+                  <li data-i18n="education.course2Item5">Curso de GSAP desde Cero.</li>
+                  <li data-i18n="education.course2Item6">Curso de Desarrollo Web con IA.</li>
                 </ul>
               </div>
             </div>
@@ -672,45 +709,45 @@
         </section>
 
         <section id="proyectos" class="section mt-3">
-          <h2 class="section-title reveal">Proyectos</h2>
+          <h2 class="section-title reveal" data-i18n="projects.title">Proyectos</h2>
           <div class="card-grid">
 
             <div class="card reveal">
-              <div class="card-meta">Landing de Reclutamiento</div>
+              <div class="card-meta" data-i18n="projects.p1Category">Landing de Reclutamiento</div>
               <h3>SAED</h3>
-              <p class="card-desc mt-0-5">Web de reclutamiento para una comunidad de roleplay en FiveM.</p>
-              <a href="https://saed-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+              <p class="card-desc mt-0-5" data-i18n="projects.p1Desc">Web de reclutamiento para una comunidad de roleplay en FiveM.</p>
+              <a href="https://saed-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5" data-i18n="projects.viewSite">Ver sitio ↗</a>
             </div>
 
             <div class="card reveal">
-              <div class="card-meta">Web de Comunidad</div>
+              <div class="card-meta" data-i18n="projects.p2Category">Web de Comunidad</div>
               <h3>Old State RP</h3>
-              <p class="card-desc mt-0-5">Comunidad de roleplay con panel, login de Discord y tienda.</p>
-              <a href="https://oldstate.sub-yorkhost.fr/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+              <p class="card-desc mt-0-5" data-i18n="projects.p2Desc">Comunidad de roleplay con panel, login de Discord y tienda.</p>
+              <a href="https://oldstate.sub-yorkhost.fr/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5" data-i18n="projects.viewSite">Ver sitio ↗</a>
             </div>
 
             <div class="card reveal">
-              <div class="card-meta">Portfolio Profesional</div>
+              <div class="card-meta" data-i18n="projects.p3Category">Portfolio Profesional</div>
               <h3>Luis Mira</h3>
-              <p class="card-desc mt-0-5">Portfolio de un locutor de voz en off, con demos y contacto.</p>
-              <a href="https://luismiralavozenoff.com/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">Ver sitio ↗</a>
+              <p class="card-desc mt-0-5" data-i18n="projects.p3Desc">Portfolio de un locutor de voz en off, con demos y contacto.</p>
+              <a href="https://luismiralavozenoff.com/" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5" data-i18n="projects.viewSite">Ver sitio ↗</a>
             </div>
 
             <div class="card reveal">
-              <div class="card-meta">Full-Stack · Lua / JS</div>
-              <h3>Personalización de Objetos en FiveM</h3>
-              <p class="card-desc mt-0-5">Sistema con dos recursos interconectados para evitar depender de enlaces externos de imágenes dentro del juego.</p>
+              <div class="card-meta" data-i18n="projects.p4Category">Full-Stack · Lua / JS</div>
+              <h3 data-i18n="projects.p4Title">Personalización de Objetos en FiveM</h3>
+              <p class="card-desc mt-0-5" data-i18n="projects.p4Desc">Sistema con dos recursos interconectados para evitar depender de enlaces externos de imágenes dentro del juego.</p>
 
               <details class="mt-1-5">
-                <summary>Ver detalles técnicos</summary>
+                <summary data-i18n="projects.detailsToggle">Ver detalles técnicos</summary>
                 <ul class="project-list">
-                  <li class="mb-0-5"><strong>Microservicio NUI:</strong> interfaz HTML/JS que intercepta el portapapeles (Ctrl+V) y redimensiona/codifica la imagen a Base64 WebP con un <code>&lt;canvas&gt;</code> invisible.</li>
-                  <li class="mb-0-5"><strong>Backend en Lua + MySQL:</strong> permisos por rango, zonas de interacción (raycasting), consumo de inventario y panel de administración.</li>
-                  <li><strong>Intercomunicación:</strong> <code>exports</code> y <code>NUICallbacks</code> entre la interfaz web y la lógica del servidor.</li>
+                  <li class="mb-0-5" data-i18n="projects.detail1"><strong>Microservicio NUI:</strong> interfaz HTML/JS que intercepta el portapapeles (Ctrl+V) y redimensiona/codifica la imagen a Base64 WebP con un <code>&lt;canvas&gt;</code> invisible.</li>
+                  <li class="mb-0-5" data-i18n="projects.detail2"><strong>Backend en Lua + MySQL:</strong> permisos por rango, zonas de interacción (raycasting), consumo de inventario y panel de administración.</li>
+                  <li data-i18n="projects.detail3"><strong>Intercomunicación:</strong> <code>exports</code> y <code>NUICallbacks</code> entre la interfaz web y la lógica del servidor.</li>
                 </ul>
               </details>
 
-              <a href="https://github.com/adrianmiratech/Portafolios-Adrian-Mira/tree/main/nebula_personalizacion" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5">
+              <a href="https://github.com/adrianmiratech/Portafolios-Adrian-Mira/tree/main/nebula_personalizacion" target="_blank" rel="noopener noreferrer" class="btn-project mt-1-5" data-i18n="projects.viewCode">
                 Ver código ↗
               </a>
             </div>
@@ -719,7 +756,7 @@
         </section>
 
         <section id="habilidades" class="section mt-3">
-          <h2 class="section-title reveal">Habilidades y Herramientas</h2>
+          <h2 class="section-title reveal" data-i18n="skills.title">Habilidades y Herramientas</h2>
 
           <div class="skills-container reveal">
             <span class="skill-tag">TCP/IP · DNS/DHCP</span>
@@ -739,24 +776,24 @@
         </section>
 
         <section id="contacto-form" class="section mt-3">
-          <h2 class="section-title reveal">Contacto</h2>
+          <h2 class="section-title reveal" data-i18n="contactForm.title">Contacto</h2>
           <div class="card reveal contact-card">
             
             <form action="https://formspree.io/f/xkoqloez" method="POST" class="contact-form" id="contact-form">
               <div class="form-group">
-                <label for="name">Nombre</label>
-                <input type="text" id="name" name="name" required placeholder="Tu nombre o empresa">
+                <label for="name" data-i18n="contactForm.name">Nombre</label>
+                <input type="text" id="name" name="name" required placeholder="Tu nombre o empresa" data-i18n-placeholder="contactForm.namePlaceholder">
               </div>
               <div class="form-group">
-                <label for="email">Correo Electrónico</label>
-                <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                <label for="email" data-i18n="contactForm.email">Correo Electrónico</label>
+                <input type="email" id="email" name="email" required placeholder="tu@email.com" data-i18n-placeholder="contactForm.emailPlaceholder">
               </div>
               <div class="form-group">
-                <label for="message">Mensaje</label>
-                <textarea id="message" name="message" rows="4" required placeholder="¿En qué te puedo ayudar?"></textarea>
+                <label for="message" data-i18n="contactForm.message">Mensaje</label>
+                <textarea id="message" name="message" rows="4" required placeholder="¿En qué te puedo ayudar?" data-i18n-placeholder="contactForm.messagePlaceholder"></textarea>
               </div>
               <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
-              <button type="submit" class="btn-submit" id="form-submit-btn">Enviar Mensaje</button>
+              <button type="submit" class="btn-submit" id="form-submit-btn" data-i18n="contactForm.submit">Enviar Mensaje</button>
             </form>
 
           </div>
@@ -764,12 +801,16 @@
 
     </main>
 
+    <a href="https://wa.me/34613115536?text=Hola%20Adri%C3%A1n%2C%20vengo%20desde%20tu%20portfolio" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Escríbeme por WhatsApp" title="Escríbeme por WhatsApp" id="whatsapp-float" data-i18n-aria="whatsapp.tooltip" data-i18n-title="whatsapp.tooltip">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.357.101 11.94c0 2.105.549 4.158 1.595 5.967L0 24l6.335-1.662a11.9 11.9 0 005.71 1.45h.005c6.581 0 11.941-5.357 11.944-11.94a11.874 11.874 0 00-3.474-8.399"/></svg>
+    </a>
+
     <button type="button" class="back-to-top" id="back-to-top" aria-label="Volver arriba" title="Volver arriba">↑</button>
 
     <footer>
       <div class="container footer-inner reveal">
         <div class="footer-brand">
-          <span class="footer-copy">&copy; 2026 Portafolios Adrián Mira.</span>
+          <span class="footer-copy" data-i18n="footer.copy">&copy; 2026 Portafolios Adrián Mira.</span>
         </div>
         
         <div class="footer-social">
@@ -797,10 +838,10 @@
         document.addEventListener("DOMContentLoaded", (event) => {
 
             // 2. EFECTO TYPEWRITER (MÁQUINA DE ESCRIBIR)
-            const words = ["Tecnico en Sistemas Microinformáticos y Redes", "Desarrollador Web", "Apasionado por la Tecnología"];
+            let words = ["Tecnico en Sistemas Microinformáticos y Redes", "Desarrollador Web", "Apasionado por la Tecnología"];
             let i = 0;
             let timer;
-            
+
             function typingEffect() {
                 let word = words[i].split("");
                 const loopTyping = function() {
@@ -834,7 +875,16 @@
                 };
                 loopDeleting();
             }
-            
+
+            function restartTypewriter(newWords) {
+                if (!newWords || !newWords.length) return;
+                clearTimeout(timer);
+                words = newWords;
+                i = 0;
+                document.getElementById('typewriter-text').textContent = '';
+                typingEffect();
+            }
+
             typingEffect(); // Iniciar animación texto
 
             // 3. ANIMACIONES AL HACER SCROLL (INTERSECTION OBSERVER)
@@ -972,7 +1022,7 @@
                     e.preventDefault();
                     formFeedback.className = 'form-feedback';
                     formSubmitBtn.disabled = true;
-                    formSubmitBtn.textContent = 'Enviando...';
+                    formSubmitBtn.textContent = t('contactForm.sending');
 
                     fetch(contactForm.action, {
                         method: 'POST',
@@ -980,18 +1030,18 @@
                         headers: { 'Accept': 'application/json' }
                     }).then(response => {
                         if (response.ok) {
-                            formFeedback.textContent = '¡Mensaje enviado correctamente! Te responderé lo antes posible.';
+                            formFeedback.textContent = t('contactForm.success');
                             formFeedback.className = 'form-feedback success visible';
                             contactForm.reset();
                         } else {
                             throw new Error('Error en el envío');
                         }
                     }).catch(() => {
-                        formFeedback.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente por email.';
+                        formFeedback.textContent = t('contactForm.error');
                         formFeedback.className = 'form-feedback error visible';
                     }).finally(() => {
                         formSubmitBtn.disabled = false;
-                        formSubmitBtn.textContent = 'Enviar Mensaje';
+                        formSubmitBtn.textContent = t('contactForm.submit');
                     });
                 });
             }
@@ -1029,6 +1079,342 @@
             if (servicesCta) {
                 servicesCta.addEventListener('click', () => sendTrack('/hero-servicios-cta'));
             }
+
+            document.querySelectorAll('a[href^="https://wa.me/"]').forEach((el) => {
+                el.addEventListener('click', () => sendTrack('/whatsapp-click'));
+            });
+
+            // 12. SELECTOR DE IDIOMA (TRADUCCIÓN)
+            const translations = {
+                en: {
+                    "nav.perfil": "Profile", "nav.servicios": "Services", "nav.experiencia": "Experience", "nav.formacion": "Education", "nav.proyectos": "Projects", "nav.habilidades": "Skills", "nav.contacto": "Contact",
+                    "hero.kicker": "IT Systems &amp; Network Technician",
+                    "hero.greeting": "Hi, I'm <span>Adrián Mira</span>.",
+                    "hero.text": "IT Support Technician with real hands-on experience, and web developer available for freelance projects. Trained in networking, Linux/Windows systems and modern web development.",
+                    "hero.btnServices": "See my services", "hero.btnDownload": "Download CV", "hero.viewCv": "View CV online, no download →",
+                    "contact.title": "Contact &amp; Info", "contact.phone": "Phone", "contact.whatsapp": "WhatsApp", "contact.email": "Email", "contact.location": "Location", "contact.languages": "Languages",
+                    "contact.languagesValue": "Spanish (Native) | Technical English (B1, in progress)",
+                    "services.title": "Services as a Programmer",
+                    "services.lead": "I build landing pages, portfolios and custom websites for businesses and online communities. I'm currently studying <strong>Web App Development (DAW)</strong> and will follow up with <strong>Multiplatform App Development (DAM)</strong>, to also cover desktop and mobile development.",
+                    "services.card1Title": "Websites &amp; Landing Pages", "services.card1Desc": "Custom, fast, responsive sites: portfolios, recruitment landing pages and business presentation pages.",
+                    "services.card2Title": "Community Websites", "services.card2Desc": "Sites for online communities: rules pages, login panels (Discord and others) and integrated shops.",
+                    "services.card3Title": "Support &amp; Maintenance", "services.card3Desc": "Ongoing web maintenance and technical support, backed by my experience as a systems technician.",
+                    "services.cta": "Let's talk about your project →",
+                    "experience.title": "Experience", "experience.job1Badge": "Available Immediately", "experience.job2Badge": "Work-Study Internship", "experience.jobTitle": "IT Support Technician",
+                    "experience.job1Dates": "June 2026 – August 2026",
+                    "experience.job1Bullet1": "Managed the full technical support ticket flow covering hardware, software and connectivity issues, prioritizing by severity and achieving a first-call resolution rate above 85%.",
+                    "experience.job1Bullet2": "Reviewed returns and handled warranty claims with suppliers, ensuring deadlines were met and faults properly documented.",
+                    "experience.job1Bullet3": "Handled customer queries and issues via messaging, guiding users step by step with no need for an on-site visit.",
+                    "experience.job2Dates": "2024 – 2026 · Vocational Training, 1st &amp; 2nd year",
+                    "experience.job2Bullet1": "Managed and answered technical support tickets, progressing from supervised tasks to independently resolving incidents.",
+                    "experience.job2Bullet2": "Reviewed returns and processed warranty claims for more than 40 devices throughout the program.",
+                    "experience.job2Bullet3": "Configured and diagnosed LAN networks: structured cabling, router/switch setup and traffic analysis with Wireshark.",
+                    "experience.hoursBadge": "500 Hours",
+                    "education.title": "Education", "education.item1Title": "Secondary Education", "education.item1Desc": "Compulsory Secondary Education.",
+                    "education.item2Title": "IT Systems &amp; Network Technician", "education.item2Desc": "Vocational training (mid-level) — Degree obtained.",
+                    "education.item3Title": "Web Application Development", "education.item3Desc": "Vocational training (higher level)",
+                    "education.coursesToggle": "See additional courses and certifications",
+                    "education.course1Title": "Operating Systems", "education.course1Item1": "Linux System Administration course.", "education.course1Item2": "Complete Ubuntu 18.04 LTS course.",
+                    "education.course2Title": "Web Development &amp; Technologies", "education.course2Item1": "CSS from Scratch course.", "education.course2Item2": "Introduction to AI for Developers.",
+                    "education.course2Item3": "Astro and Headless CMS course.", "education.course2Item4": "Python from Scratch course.", "education.course2Item5": "GSAP from Scratch course.", "education.course2Item6": "Web Development with AI course.",
+                    "projects.title": "Projects", "projects.p1Category": "Recruitment Landing Page", "projects.p1Desc": "Recruitment website for a FiveM roleplay community.",
+                    "projects.p2Category": "Community Website", "projects.p2Desc": "Roleplay community with a panel, Discord login and shop.",
+                    "projects.p3Category": "Professional Portfolio", "projects.p3Desc": "Portfolio for a voice-over artist, with demos and contact form.",
+                    "projects.p4Category": "Full-Stack · Lua / JS", "projects.p4Title": "Item Customization System for FiveM",
+                    "projects.p4Desc": "System with two interconnected resources to avoid relying on external image links inside the game.",
+                    "projects.detailsToggle": "See technical details",
+                    "projects.detail1": "<strong>NUI Microservice:</strong> HTML/JS interface that intercepts the clipboard (Ctrl+V) and resizes/encodes the image to Base64 WebP using an invisible <code>&lt;canvas&gt;</code>.",
+                    "projects.detail2": "<strong>Lua + MySQL backend:</strong> rank-based permissions, interaction zones (raycasting), inventory consumption and an admin panel.",
+                    "projects.detail3": "<strong>Communication:</strong> <code>exports</code> and <code>NUICallbacks</code> between the web interface and server logic.",
+                    "projects.viewSite": "View site ↗", "projects.viewCode": "View code ↗",
+                    "skills.title": "Skills &amp; Tools",
+                    "contactForm.title": "Contact", "contactForm.name": "Name", "contactForm.namePlaceholder": "Your name or company",
+                    "contactForm.email": "Email Address", "contactForm.emailPlaceholder": "you@email.com",
+                    "contactForm.message": "Message", "contactForm.messagePlaceholder": "How can I help you?",
+                    "contactForm.submit": "Send Message", "contactForm.sending": "Sending...",
+                    "contactForm.success": "Message sent successfully! I'll get back to you as soon as possible.",
+                    "contactForm.error": "Couldn't send the message. Please try again or email me directly.",
+                    "footer.copy": "© 2026 Adrián Mira Portfolio.", "whatsapp.tooltip": "Message me on WhatsApp",
+                    "typewriterWords": ["IT Systems & Network Technician", "Web Developer", "Passionate about Technology"]
+                },
+                fr: {
+                    "nav.perfil": "Profil", "nav.servicios": "Services", "nav.experiencia": "Expérience", "nav.formacion": "Formation", "nav.proyectos": "Projets", "nav.habilidades": "Compétences", "nav.contacto": "Contact",
+                    "hero.kicker": "Technicien en Systèmes Micro-informatiques et Réseaux",
+                    "hero.greeting": "Bonjour, je suis <span>Adrián Mira</span>.",
+                    "hero.text": "Technicien SMR avec une expérience réelle en support informatique, et développeur web disponible pour des projets freelance. Formé aux réseaux, aux systèmes Linux/Windows et au développement web moderne.",
+                    "hero.btnServices": "Voir mes services", "hero.btnDownload": "Télécharger le CV", "hero.viewCv": "Voir le CV en ligne, sans télécharger →",
+                    "contact.title": "Contact et Informations", "contact.phone": "Téléphone", "contact.whatsapp": "WhatsApp", "contact.email": "E-mail", "contact.location": "Localisation", "contact.languages": "Langues",
+                    "contact.languagesValue": "Espagnol (Natif) | Anglais Technique (B1, en cours)",
+                    "services.title": "Services de Développeur",
+                    "services.lead": "Je développe des landing pages, portfolios et sites sur mesure pour des entreprises et des communautés en ligne. J'étudie actuellement le <strong>DAW (développement d'applications web)</strong> et je poursuivrai avec le <strong>DAM (développement d'applications multiplateformes)</strong>, pour couvrir aussi le développement bureau et mobile.",
+                    "services.card1Title": "Sites Web et Landing Pages", "services.card1Desc": "Sites sur mesure, rapides et responsive : portfolios, landing pages de recrutement et pages de présentation d'entreprise.",
+                    "services.card2Title": "Sites pour Communautés", "services.card2Desc": "Sites pour communautés en ligne : règlement, panneaux avec connexion (Discord et autres) et boutiques intégrées.",
+                    "services.card3Title": "Support et Maintenance", "services.card3Desc": "Maintenance web et support technique continu, appuyés sur mon expérience de technicien systèmes.",
+                    "services.cta": "Discutons de votre projet →",
+                    "experience.title": "Expérience", "experience.job1Badge": "Disponible Immédiatement", "experience.job2Badge": "Stage en Entreprise", "experience.jobTitle": "Technicien de Support Informatique",
+                    "experience.job1Dates": "Juin 2026 – Août 2026",
+                    "experience.job1Bullet1": "Gestion complète du flux de tickets de support technique couvrant les incidents matériels, logiciels et de connectivité, priorisés par criticité, avec un taux de résolution au premier appel supérieur à 85 %.",
+                    "experience.job1Bullet2": "Vérification des retours et gestion des garanties avec les fournisseurs, en assurant le respect des délais et une documentation correcte des pannes.",
+                    "experience.job1Bullet3": "Prise en charge des demandes et incidents clients par messagerie, en guidant l'utilisateur étape par étape sans déplacement nécessaire.",
+                    "experience.job2Dates": "2024 – 2026 · CFGM SMR, 1re et 2e année",
+                    "experience.job2Bullet1": "Gestion et réponse aux tickets de support technique, en progressant de tâches supervisées vers une résolution autonome des incidents.",
+                    "experience.job2Bullet2": "Vérification des retours et traitement des garanties de plus de 40 équipements tout au long du cycle de formation.",
+                    "experience.job2Bullet3": "Configuration et diagnostic de réseaux LAN : câblage structuré, configuration de routeurs/switchs et analyse de trafic avec Wireshark.",
+                    "experience.hoursBadge": "500 Heures",
+                    "education.title": "Formation Académique", "education.item1Title": "Enseignement Secondaire Obligatoire", "education.item1Desc": "Enseignement secondaire obligatoire.",
+                    "education.item2Title": "CFGM Systèmes Micro-informatiques et Réseaux", "education.item2Desc": "Formation professionnelle de niveau moyen — Diplôme obtenu.",
+                    "education.item3Title": "CFGS Développement d'Applications Web", "education.item3Desc": "Formation professionnelle de niveau supérieur",
+                    "education.coursesToggle": "Voir les cours et certifications complémentaires",
+                    "education.course1Title": "Systèmes d'Exploitation", "education.course1Item1": "Cours d'administration de systèmes Linux.", "education.course1Item2": "Cours complet Ubuntu 18.04 LTS.",
+                    "education.course2Title": "Développement et Technologies Web", "education.course2Item1": "Cours de CSS depuis le début.", "education.course2Item2": "Introduction à l'IA pour développeurs.",
+                    "education.course2Item3": "Cours d'Astro et Headless CMS.", "education.course2Item4": "Cours de Python depuis le début.", "education.course2Item5": "Cours de GSAP depuis le début.", "education.course2Item6": "Cours de développement web avec IA.",
+                    "projects.title": "Projets", "projects.p1Category": "Landing Page de Recrutement", "projects.p1Desc": "Site de recrutement pour une communauté de roleplay FiveM.",
+                    "projects.p2Category": "Site de Communauté", "projects.p2Desc": "Communauté de roleplay avec panneau, connexion Discord et boutique.",
+                    "projects.p3Category": "Portfolio Professionnel", "projects.p3Desc": "Portfolio d'un comédien voix off, avec démos et contact.",
+                    "projects.p4Category": "Full-Stack · Lua / JS", "projects.p4Title": "Personnalisation d'Objets sur FiveM",
+                    "projects.p4Desc": "Système à deux ressources interconnectées pour éviter de dépendre de liens d'images externes dans le jeu.",
+                    "projects.detailsToggle": "Voir les détails techniques",
+                    "projects.detail1": "<strong>Microservice NUI :</strong> interface HTML/JS qui intercepte le presse-papiers (Ctrl+V) et redimensionne/encode l'image en Base64 WebP via un <code>&lt;canvas&gt;</code> invisible.",
+                    "projects.detail2": "<strong>Backend Lua + MySQL :</strong> permissions par grade, zones d'interaction (raycasting), consommation d'inventaire et panneau d'administration.",
+                    "projects.detail3": "<strong>Intercommunication :</strong> <code>exports</code> et <code>NUICallbacks</code> entre l'interface web et la logique du serveur.",
+                    "projects.viewSite": "Voir le site ↗", "projects.viewCode": "Voir le code ↗",
+                    "skills.title": "Compétences et Outils",
+                    "contactForm.title": "Contact", "contactForm.name": "Nom", "contactForm.namePlaceholder": "Votre nom ou entreprise",
+                    "contactForm.email": "Adresse E-mail", "contactForm.emailPlaceholder": "vous@email.com",
+                    "contactForm.message": "Message", "contactForm.messagePlaceholder": "Comment puis-je vous aider ?",
+                    "contactForm.submit": "Envoyer le Message", "contactForm.sending": "Envoi en cours...",
+                    "contactForm.success": "Message envoyé avec succès ! Je vous répondrai dès que possible.",
+                    "contactForm.error": "Impossible d'envoyer le message. Réessayez ou écrivez-moi directement par e-mail.",
+                    "footer.copy": "© 2026 Portfolio d'Adrián Mira.", "whatsapp.tooltip": "Écrivez-moi sur WhatsApp",
+                    "typewriterWords": ["Technicien en Systèmes Micro-informatiques et Réseaux", "Développeur Web", "Passionné de Technologie"]
+                },
+                de: {
+                    "nav.perfil": "Profil", "nav.servicios": "Leistungen", "nav.experiencia": "Erfahrung", "nav.formacion": "Ausbildung", "nav.proyectos": "Projekte", "nav.habilidades": "Fähigkeiten", "nav.contacto": "Kontakt",
+                    "hero.kicker": "Techniker für Mikrocomputersysteme und Netzwerke",
+                    "hero.greeting": "Hallo, ich bin <span>Adrián Mira</span>.",
+                    "hero.text": "IT-Support-Techniker mit echter praktischer Erfahrung und Webentwickler, verfügbar für freiberufliche Projekte. Ausgebildet in Netzwerktechnik, Linux/Windows-Systemen und moderner Webentwicklung.",
+                    "hero.btnServices": "Meine Leistungen ansehen", "hero.btnDownload": "Lebenslauf herunterladen", "hero.viewCv": "Lebenslauf online ansehen, ohne Download →",
+                    "contact.title": "Kontakt &amp; Informationen", "contact.phone": "Telefon", "contact.whatsapp": "WhatsApp", "contact.email": "E-Mail", "contact.location": "Standort", "contact.languages": "Sprachen",
+                    "contact.languagesValue": "Spanisch (Muttersprache) | Technisches Englisch (B1, in Arbeit)",
+                    "services.title": "Leistungen als Entwickler",
+                    "services.lead": "Ich entwickle Landingpages, Portfolios und individuelle Websites für Unternehmen und Online-Communities. Ich studiere derzeit <strong>Webanwendungsentwicklung (DAW)</strong> und werde anschließend <strong>plattformübergreifende Anwendungsentwicklung (DAM)</strong> studieren, um auch Desktop- und Mobile-Entwicklung abzudecken.",
+                    "services.card1Title": "Websites &amp; Landingpages", "services.card1Desc": "Individuelle, schnelle, responsive Seiten: Portfolios, Recruiting-Landingpages und Unternehmenspräsentationen.",
+                    "services.card2Title": "Websites für Communities", "services.card2Desc": "Seiten für Online-Communities: Regelwerk, Login-Bereiche (Discord u. a.) und integrierte Shops.",
+                    "services.card3Title": "Support &amp; Wartung", "services.card3Desc": "Laufende Website-Wartung und technischer Support, gestützt auf meine Erfahrung als Systemtechniker.",
+                    "services.cta": "Lass uns über dein Projekt sprechen →",
+                    "experience.title": "Berufserfahrung", "experience.job1Badge": "Sofort Verfügbar", "experience.job2Badge": "Betriebspraktikum", "experience.jobTitle": "IT-Support-Techniker",
+                    "experience.job1Dates": "Juni 2026 – August 2026",
+                    "experience.job1Bullet1": "Verantwortlich für den gesamten Support-Ticket-Ablauf bei Hardware-, Software- und Konnektivitätsproblemen, priorisiert nach Dringlichkeit, mit einer Erstlösungsquote von über 85 %.",
+                    "experience.job1Bullet2": "Prüfung von Rücksendungen und Abwicklung von Garantiefällen mit Lieferanten, unter Einhaltung von Fristen und korrekter Fehlerdokumentation.",
+                    "experience.job1Bullet3": "Bearbeitung von Kundenanfragen und -problemen per Chat, mit Schritt-für-Schritt-Anleitung ohne Vor-Ort-Besuch.",
+                    "experience.job2Dates": "2024 – 2026 · Ausbildung, 1. und 2. Jahr",
+                    "experience.job2Bullet1": "Bearbeitung von Support-Tickets, von betreuten Aufgaben bis zur eigenständigen Lösung von Störungen.",
+                    "experience.job2Bullet2": "Prüfung von Rücksendungen und Bearbeitung von Garantiefällen für mehr als 40 Geräte während der Ausbildung.",
+                    "experience.job2Bullet3": "Konfiguration und Diagnose von LAN-Netzwerken: strukturierte Verkabelung, Router-/Switch-Konfiguration und Traffic-Analyse mit Wireshark.",
+                    "experience.hoursBadge": "500 Stunden",
+                    "education.title": "Schulische und Berufliche Ausbildung", "education.item1Title": "Sekundarschulbildung", "education.item1Desc": "Allgemeine Sekundarschulbildung.",
+                    "education.item2Title": "Techniker für Mikrocomputersysteme und Netzwerke", "education.item2Desc": "Berufsausbildung (mittlere Stufe) — Abschluss erhalten.",
+                    "education.item3Title": "Webanwendungsentwicklung", "education.item3Desc": "Berufsausbildung (höhere Stufe)",
+                    "education.coursesToggle": "Weitere Kurse und Zertifizierungen ansehen",
+                    "education.course1Title": "Betriebssysteme", "education.course1Item1": "Kurs zur Linux-Systemadministration.", "education.course1Item2": "Vollständiger Ubuntu-18.04-LTS-Kurs.",
+                    "education.course2Title": "Webentwicklung und -technologien", "education.course2Item1": "CSS-Kurs von Grund auf.", "education.course2Item2": "Einführung in KI für Entwickler.",
+                    "education.course2Item3": "Astro- und Headless-CMS-Kurs.", "education.course2Item4": "Python-Kurs von Grund auf.", "education.course2Item5": "GSAP-Kurs von Grund auf.", "education.course2Item6": "Webentwicklung mit KI.",
+                    "projects.title": "Projekte", "projects.p1Category": "Recruiting-Landingpage", "projects.p1Desc": "Recruiting-Website für eine FiveM-Roleplay-Community.",
+                    "projects.p2Category": "Community-Website", "projects.p2Desc": "Roleplay-Community mit Panel, Discord-Login und Shop.",
+                    "projects.p3Category": "Professionelles Portfolio", "projects.p3Desc": "Portfolio für einen Sprecher, mit Demos und Kontaktformular.",
+                    "projects.p4Category": "Full-Stack · Lua / JS", "projects.p4Title": "Objekt-Anpassungssystem für FiveM",
+                    "projects.p4Desc": "System mit zwei verbundenen Ressourcen, um externe Bild-Links im Spiel überflüssig zu machen.",
+                    "projects.detailsToggle": "Technische Details ansehen",
+                    "projects.detail1": "<strong>NUI-Microservice:</strong> HTML/JS-Oberfläche, die die Zwischenablage (Strg+V) abfängt und das Bild über ein unsichtbares <code>&lt;canvas&gt;</code> in Base64-WebP umwandelt.",
+                    "projects.detail2": "<strong>Lua + MySQL Backend:</strong> Berechtigungen nach Rang, Interaktionszonen (Raycasting), Inventarverbrauch und Admin-Panel.",
+                    "projects.detail3": "<strong>Kommunikation:</strong> <code>exports</code> und <code>NUICallbacks</code> zwischen Weboberfläche und Serverlogik.",
+                    "projects.viewSite": "Website ansehen ↗", "projects.viewCode": "Code ansehen ↗",
+                    "skills.title": "Fähigkeiten &amp; Werkzeuge",
+                    "contactForm.title": "Kontakt", "contactForm.name": "Name", "contactForm.namePlaceholder": "Ihr Name oder Unternehmen",
+                    "contactForm.email": "E-Mail-Adresse", "contactForm.emailPlaceholder": "du@email.com",
+                    "contactForm.message": "Nachricht", "contactForm.messagePlaceholder": "Wie kann ich dir helfen?",
+                    "contactForm.submit": "Nachricht Senden", "contactForm.sending": "Wird gesendet...",
+                    "contactForm.success": "Nachricht erfolgreich gesendet! Ich melde mich so schnell wie möglich.",
+                    "contactForm.error": "Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder schreib mir direkt per E-Mail.",
+                    "footer.copy": "© 2026 Portfolio von Adrián Mira.", "whatsapp.tooltip": "Schreib mir auf WhatsApp",
+                    "typewriterWords": ["Techniker für Mikrocomputersysteme und Netzwerke", "Webentwickler", "Technikbegeistert"]
+                },
+                zh: {
+                    "nav.perfil": "简介", "nav.servicios": "服务", "nav.experiencia": "经历", "nav.formacion": "教育背景", "nav.proyectos": "项目", "nav.habilidades": "技能", "nav.contacto": "联系方式",
+                    "hero.kicker": "微机系统与网络技术员",
+                    "hero.greeting": "你好，我是<span>Adrián Mira</span>。",
+                    "hero.text": "拥有实际IT支持经验的技术员，同时也是可承接自由职业项目的网页开发者。熟悉网络、Linux/Windows系统及现代网页开发。",
+                    "hero.btnServices": "查看我的服务", "hero.btnDownload": "下载简历", "hero.viewCv": "在线查看简历，无需下载 →",
+                    "contact.title": "联系方式", "contact.phone": "电话", "contact.whatsapp": "WhatsApp", "contact.email": "邮箱", "contact.location": "所在地", "contact.languages": "语言",
+                    "contact.languagesValue": "西班牙语（母语）| 技术英语（B1，学习中）",
+                    "services.title": "程序开发服务",
+                    "services.lead": "我为企业和在线社区开发着陆页、作品集网站和定制网站。目前正在学习<strong>网页应用开发（DAW）</strong>，之后将继续学习<strong>跨平台应用开发（DAM）</strong>，以覆盖桌面和移动端开发。",
+                    "services.card1Title": "网站与着陆页", "services.card1Desc": "快速、响应式的定制网站：作品集、招聘着陆页和企业展示页面。",
+                    "services.card2Title": "社区网站", "services.card2Desc": "面向在线社区的网站：规则说明、登录面板（Discord等）及集成商店。",
+                    "services.card3Title": "支持与维护", "services.card3Desc": "凭借我作为系统技术员的经验，提供持续的网站维护和技术支持。",
+                    "services.cta": "聊聊你的项目 →",
+                    "experience.title": "工作经历", "experience.job1Badge": "可立即入职", "experience.job2Badge": "带薪实习", "experience.jobTitle": "IT支持技术员",
+                    "experience.job1Dates": "2026年6月 – 2026年8月",
+                    "experience.job1Bullet1": "负责处理硬件、软件及网络连接相关的技术支持工单，按紧急程度优先处理，首次通话解决率超过85%。",
+                    "experience.job1Bullet2": "审核退货并与供应商处理保修事宜，确保按时完成并正确记录故障情况。",
+                    "experience.job1Bullet3": "通过在线消息处理客户咨询和问题，逐步引导用户，无需上门服务。",
+                    "experience.job2Dates": "2024 – 2026 · 职业培训，第一、二学年",
+                    "experience.job2Bullet1": "处理并回复技术支持工单，从有监督的任务逐步过渡到独立解决故障。",
+                    "experience.job2Bullet2": "在整个培训周期中审核退货并处理超过40台设备的保修事宜。",
+                    "experience.job2Bullet3": "配置和诊断局域网：结构化布线、路由器/交换机配置及使用Wireshark进行流量分析。",
+                    "experience.hoursBadge": "500小时",
+                    "education.title": "学历背景", "education.item1Title": "义务中等教育", "education.item1Desc": "义务中等教育。",
+                    "education.item2Title": "微机系统与网络技术员", "education.item2Desc": "中级职业培训 — 已获得学位证书。",
+                    "education.item3Title": "网页应用开发", "education.item3Desc": "高级职业培训",
+                    "education.coursesToggle": "查看更多课程与证书",
+                    "education.course1Title": "操作系统", "education.course1Item1": "Linux系统管理课程。", "education.course1Item2": "Ubuntu 18.04 LTS完整课程。",
+                    "education.course2Title": "网页开发与技术", "education.course2Item1": "零基础CSS课程。", "education.course2Item2": "面向开发者的人工智能入门课程。",
+                    "education.course2Item3": "Astro与无头CMS课程。", "education.course2Item4": "零基础Python课程。", "education.course2Item5": "零基础GSAP课程。", "education.course2Item6": "结合人工智能的网页开发课程。",
+                    "projects.title": "项目", "projects.p1Category": "招聘着陆页", "projects.p1Desc": "为FiveM角色扮演社区打造的招聘网站。",
+                    "projects.p2Category": "社区网站", "projects.p2Desc": "角色扮演社区网站，含面板、Discord登录及商店功能。",
+                    "projects.p3Category": "专业作品集", "projects.p3Desc": "配音演员的作品集网站，含试听样本和联系方式。",
+                    "projects.p4Category": "全栈开发 · Lua / JS", "projects.p4Title": "FiveM物品自定义系统",
+                    "projects.p4Desc": "由两个互联资源组成的系统，避免游戏内依赖外部图片链接。",
+                    "projects.detailsToggle": "查看技术细节",
+                    "projects.detail1": "<strong>NUI微服务：</strong>基于HTML/JS的界面，可拦截剪贴板内容（Ctrl+V），并通过隐藏的<code>&lt;canvas&gt;</code>将图片调整大小并编码为Base64 WebP格式。",
+                    "projects.detail2": "<strong>Lua + MySQL后端：</strong>基于职级的权限管理、交互区域（射线检测）、库存消耗以及管理员审核面板。",
+                    "projects.detail3": "<strong>通信机制：</strong>使用<code>exports</code>和<code>NUICallbacks</code>实现网页界面与服务器逻辑之间的通信。",
+                    "projects.viewSite": "查看网站 ↗", "projects.viewCode": "查看代码 ↗",
+                    "skills.title": "技能与工具",
+                    "contactForm.title": "联系我", "contactForm.name": "姓名", "contactForm.namePlaceholder": "您的姓名或公司名称",
+                    "contactForm.email": "电子邮箱", "contactForm.emailPlaceholder": "you@email.com",
+                    "contactForm.message": "留言", "contactForm.messagePlaceholder": "有什么可以帮您？",
+                    "contactForm.submit": "发送消息", "contactForm.sending": "发送中...",
+                    "contactForm.success": "消息发送成功！我会尽快回复您。",
+                    "contactForm.error": "消息发送失败，请重试或直接给我发邮件。",
+                    "footer.copy": "© 2026 Adrián Mira 作品集。", "whatsapp.tooltip": "通过WhatsApp联系我",
+                    "typewriterWords": ["微机系统与网络技术员", "网页开发者", "热爱科技"]
+                },
+                it: {
+                    "nav.perfil": "Profilo", "nav.servicios": "Servizi", "nav.experiencia": "Esperienza", "nav.formacion": "Formazione", "nav.proyectos": "Progetti", "nav.habilidades": "Competenze", "nav.contacto": "Contatti",
+                    "hero.kicker": "Tecnico in Sistemi Microinformatici e Reti",
+                    "hero.greeting": "Ciao, sono <span>Adrián Mira</span>.",
+                    "hero.text": "Tecnico SMR con esperienza reale nel supporto IT, e sviluppatore web disponibile per progetti freelance. Formato in reti, sistemi Linux/Windows e sviluppo web moderno.",
+                    "hero.btnServices": "Vedi i miei servizi", "hero.btnDownload": "Scarica il CV", "hero.viewCv": "Visualizza il CV online, senza scaricarlo →",
+                    "contact.title": "Contatti e Informazioni", "contact.phone": "Telefono", "contact.whatsapp": "WhatsApp", "contact.email": "Email", "contact.location": "Posizione", "contact.languages": "Lingue",
+                    "contact.languagesValue": "Spagnolo (Madrelingua) | Inglese Tecnico (B1, in corso)",
+                    "services.title": "Servizi come Programmatore",
+                    "services.lead": "Sviluppo landing page, portfolio e siti su misura per aziende e comunità online. Sto attualmente studiando <strong>Sviluppo di Applicazioni Web (DAW)</strong> e proseguirò con <strong>Sviluppo di Applicazioni Multipiattaforma (DAM)</strong>, per coprire anche lo sviluppo desktop e mobile.",
+                    "services.card1Title": "Siti Web e Landing Page", "services.card1Desc": "Siti su misura, veloci e responsive: portfolio, landing page di recruiting e pagine di presentazione aziendale.",
+                    "services.card2Title": "Siti per Community", "services.card2Desc": "Siti per community online: regolamento, pannelli con login (Discord e altri) e negozi integrati.",
+                    "services.card3Title": "Supporto e Manutenzione", "services.card3Desc": "Manutenzione web e supporto tecnico continuo, basati sulla mia esperienza come tecnico di sistemi.",
+                    "services.cta": "Parliamo del tuo progetto →",
+                    "experience.title": "Esperienza", "experience.job1Badge": "Disponibile Subito", "experience.job2Badge": "Tirocinio Formativo", "experience.jobTitle": "Tecnico di Supporto IT",
+                    "experience.job1Dates": "Giugno 2026 – Agosto 2026",
+                    "experience.job1Bullet1": "Gestione completa dei ticket di supporto tecnico su hardware, software e connettività, con priorità per criticità e un tasso di risoluzione al primo contatto superiore all'85%.",
+                    "experience.job1Bullet2": "Verifica dei resi e gestione delle garanzie con i fornitori, assicurando il rispetto delle scadenze e una corretta documentazione dei guasti.",
+                    "experience.job1Bullet3": "Gestione di richieste e problemi dei clienti via messaggistica, guidando l'utente passo dopo passo senza necessità di interventi in loco.",
+                    "experience.job2Dates": "2024 – 2026 · Formazione professionale, 1° e 2° anno",
+                    "experience.job2Bullet1": "Gestione e risposta ai ticket di supporto tecnico, passando da compiti supervisionati alla risoluzione autonoma degli incidenti.",
+                    "experience.job2Bullet2": "Verifica dei resi e gestione delle garanzie per oltre 40 dispositivi durante il percorso formativo.",
+                    "experience.job2Bullet3": "Configurazione e diagnosi di reti LAN: cablaggio strutturato, configurazione di router/switch e analisi del traffico con Wireshark.",
+                    "experience.hoursBadge": "500 Ore",
+                    "education.title": "Formazione Accademica", "education.item1Title": "Istruzione Secondaria Obbligatoria", "education.item1Desc": "Istruzione secondaria obbligatoria.",
+                    "education.item2Title": "Tecnico in Sistemi Microinformatici e Reti", "education.item2Desc": "Formazione professionale di livello medio — Diploma conseguito.",
+                    "education.item3Title": "Sviluppo di Applicazioni Web", "education.item3Desc": "Formazione professionale di livello superiore",
+                    "education.coursesToggle": "Vedi corsi e certificazioni aggiuntive",
+                    "education.course1Title": "Sistemi Operativi", "education.course1Item1": "Corso di amministrazione di sistemi Linux.", "education.course1Item2": "Corso completo Ubuntu 18.04 LTS.",
+                    "education.course2Title": "Sviluppo e Tecnologie Web", "education.course2Item1": "Corso di CSS da zero.", "education.course2Item2": "Introduzione all'IA per sviluppatori.",
+                    "education.course2Item3": "Corso di Astro e Headless CMS.", "education.course2Item4": "Corso di Python da zero.", "education.course2Item5": "Corso di GSAP da zero.", "education.course2Item6": "Sviluppo web con l'IA.",
+                    "projects.title": "Progetti", "projects.p1Category": "Landing Page di Recruiting", "projects.p1Desc": "Sito di recruiting per una community di roleplay FiveM.",
+                    "projects.p2Category": "Sito per Community", "projects.p2Desc": "Community di roleplay con pannello, login Discord e negozio.",
+                    "projects.p3Category": "Portfolio Professionale", "projects.p3Desc": "Portfolio di uno speaker voice-over, con demo e contatti.",
+                    "projects.p4Category": "Full-Stack · Lua / JS", "projects.p4Title": "Personalizzazione di Oggetti su FiveM",
+                    "projects.p4Desc": "Sistema con due risorse interconnesse per evitare di dipendere da link esterni per le immagini nel gioco.",
+                    "projects.detailsToggle": "Vedi dettagli tecnici",
+                    "projects.detail1": "<strong>Microservizio NUI:</strong> interfaccia HTML/JS che intercetta gli appunti (Ctrl+V) e ridimensiona/codifica l'immagine in Base64 WebP tramite un <code>&lt;canvas&gt;</code> invisibile.",
+                    "projects.detail2": "<strong>Backend Lua + MySQL:</strong> permessi per grado, zone di interazione (raycasting), consumo di inventario e pannello di amministrazione.",
+                    "projects.detail3": "<strong>Comunicazione:</strong> <code>exports</code> e <code>NUICallbacks</code> tra l'interfaccia web e la logica del server.",
+                    "projects.viewSite": "Vedi il sito ↗", "projects.viewCode": "Vedi il codice ↗",
+                    "skills.title": "Competenze e Strumenti",
+                    "contactForm.title": "Contatti", "contactForm.name": "Nome", "contactForm.namePlaceholder": "Il tuo nome o azienda",
+                    "contactForm.email": "Indirizzo Email", "contactForm.emailPlaceholder": "tu@email.com",
+                    "contactForm.message": "Messaggio", "contactForm.messagePlaceholder": "Come posso aiutarti?",
+                    "contactForm.submit": "Invia Messaggio", "contactForm.sending": "Invio in corso...",
+                    "contactForm.success": "Messaggio inviato con successo! Ti risponderò il prima possibile.",
+                    "contactForm.error": "Impossibile inviare il messaggio. Riprova o scrivimi direttamente via email.",
+                    "footer.copy": "© 2026 Portfolio di Adrián Mira.", "whatsapp.tooltip": "Scrivimi su WhatsApp",
+                    "typewriterWords": ["Tecnico in Sistemi Microinformatici e Reti", "Sviluppatore Web", "Appassionato di Tecnologia"]
+                }
+            };
+
+            // Idioma español: se captura automáticamente del propio HTML para no duplicar textos.
+            translations.es = {
+                "contactForm.sending": "Enviando...",
+                "contactForm.success": "¡Mensaje enviado correctamente! Te responderé lo antes posible.",
+                "contactForm.error": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente por email.",
+                "typewriterWords": ["Técnico en Sistemas Microinformáticos y Redes", "Desarrollador Web", "Apasionado por la Tecnología"]
+            };
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                translations.es[el.dataset.i18n] = el.innerHTML;
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                translations.es[el.dataset.i18nPlaceholder] = el.getAttribute('placeholder');
+            });
+            document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+                translations.es[el.dataset.i18nAria] = el.getAttribute('aria-label');
+            });
+
+            let currentLang = 'es';
+            function t(key) {
+                const dict = translations[currentLang] || translations.es;
+                return dict[key] !== undefined ? dict[key] : translations.es[key];
+            }
+
+            function applyLanguage(lang) {
+                if (!translations[lang] && lang !== 'es') lang = 'es';
+                currentLang = lang;
+                const dict = translations[lang] || {};
+
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const key = el.dataset.i18n;
+                    const value = dict[key] !== undefined ? dict[key] : translations.es[key];
+                    if (value !== undefined) el.innerHTML = value;
+                });
+                document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                    const key = el.dataset.i18nPlaceholder;
+                    const value = dict[key] !== undefined ? dict[key] : translations.es[key];
+                    if (value !== undefined) el.setAttribute('placeholder', value);
+                });
+                document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+                    const key = el.dataset.i18nAria;
+                    const value = dict[key] !== undefined ? dict[key] : translations.es[key];
+                    if (value !== undefined) el.setAttribute('aria-label', value);
+                });
+                document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+                    const key = el.dataset.i18nTitle;
+                    const value = dict[key] !== undefined ? dict[key] : translations.es[key];
+                    if (value !== undefined) el.setAttribute('title', value);
+                });
+
+                document.documentElement.lang = lang;
+                restartTypewriter(t('typewriterWords'));
+
+                const langSelect = document.getElementById('lang-select');
+                if (langSelect) langSelect.value = lang;
+
+                try { localStorage.setItem('lang', lang); } catch (e) {}
+            }
+
+            const langSelect = document.getElementById('lang-select');
+            if (langSelect) {
+                langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+            }
+
+            const supportedLangs = ['es', 'en', 'fr', 'de', 'zh', 'it'];
+            let savedLang = null;
+            try { savedLang = localStorage.getItem('lang'); } catch (e) {}
+            let initialLang = savedLang;
+            if (!initialLang) {
+                const browserLang = (navigator.language || 'es').slice(0, 2).toLowerCase();
+                initialLang = supportedLangs.includes(browserLang) ? browserLang : 'es';
+            }
+            if (initialLang !== 'es') applyLanguage(initialLang);
 
         });
     </script>
