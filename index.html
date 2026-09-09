@@ -119,11 +119,14 @@
         .mt-0-5 { margin-top: 0.5rem; }
         .mt-1-5 { margin-top: 1.5rem; }
         .mt-2 { margin-top: 2rem; }
-        .mt-3 { margin-top: 3rem; }
+        .mt-2-5 { margin-top: 2.5rem; }
+        .mt-3 { margin-top: 5rem; }
         .mb-0-5 { margin-bottom: 0.5rem; }
         .mb-1-5 { margin-bottom: 1.5rem; }
         .card-desc { color: var(--muted); font-size: 0.9rem; }
-        .list-spaced { color: var(--muted); font-size: 0.9rem; padding-left: 1.2rem; margin-top: 0.5rem; }
+        .list-spaced { color: var(--muted); font-size: 0.9rem; line-height: 1.6; padding-left: 1.2rem; margin-top: 0.5rem; }
+        .list-spaced li { margin-bottom: 0.6rem; }
+        .list-spaced li:last-child { margin-bottom: 0; }
         .grid-1 { grid-template-columns: 1fr; }
         .project-list { color: var(--muted); font-size: 0.9rem; margin-top: 1rem; padding-left: 1.2rem; text-align: left; }
         .skills-project { margin-bottom: 0; gap: 0.5rem; margin-top: 1.5rem; }
@@ -350,12 +353,12 @@
         .contact-details a:hover { color: var(--accent); }
 
         /* GRID DE TARJETAS */
-        .section-title { font-size: 1.8rem; margin-bottom: 2rem; border-left: 4px solid var(--accent); padding-left: 1rem; }
-        
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .section-title { font-size: 1.8rem; margin-bottom: 2.5rem; border-left: 4px solid var(--accent); padding-left: 1rem; }
+
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
 
         .card {
-          background: var(--card-bg); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius); transition: transform 0.3s, border-color 0.3s; transform-style: preserve-3d;
+          background: var(--card-bg); border: 1px solid var(--border); padding: 1.75rem; border-radius: var(--radius); transition: transform 0.3s, border-color 0.3s; transform-style: preserve-3d;
         }
 
         .card:hover { transform: translateY(-5px); border-color: var(--accent); }
@@ -553,7 +556,7 @@
 
           <p class="services-lead reveal">Desarrollo landings, portfolios y sitios a medida para negocios y comunidades online. Estudio <strong>CFGS DAW</strong> ahora y <strong>CFGS DAM</strong> después, para cubrir también desarrollo de escritorio y móvil.</p>
 
-          <div class="card-grid mt-1-5">
+          <div class="card-grid mt-2-5">
 
             <div class="card reveal">
               <div class="service-icon">🌐</div>
@@ -575,10 +578,10 @@
 
           </div>
 
-          <a href="#contacto-form" class="btn-project btn-project-solid mt-2">Hablemos de tu proyecto →</a>
+          <a href="#contacto-form" class="btn-project btn-project-solid mt-2-5">Hablemos de tu proyecto →</a>
         </section>
 
-        <section id="experiencia" class="section">
+        <section id="experiencia" class="section mt-3">
           <h2 class="section-title reveal">Experiencia</h2>
           <div class="card-grid">
 
