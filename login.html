@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Acceso privado | Adrián Mira</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔒</text></svg>">
+  <style>
+    :root {
+      --bg-color: #030712;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --card-bg: rgba(17, 24, 39, 0.7);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 50% -20%, #1e1b4b 0%, transparent 50%),
+        radial-gradient(circle at 0% 100%, #0f172a 0%, transparent 40%);
+      color: var(--text);
+    }
+    .login-card {
+      width: 90%;
+      max-width: 360px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .login-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .login-card h1 { font-size: 1.3rem; margin: 0 0 0.4rem; }
+    .login-card p { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.5rem; }
+    .login-card input {
+      width: 100%;
+      background: rgba(3, 7, 18, 0.5);
+      border: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+      border-radius: 0.5rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .login-card input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2); }
+    .login-card button {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .login-card button:hover { background: var(--accent-hover); }
+    .login-card button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .error {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+    .back-link { display: inline-block; margin-top: 1.5rem; color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+    .back-link:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="icon">🔒</div>
+    <h1>Acceso privado</h1>
+    <p>Panel de administración del portfolio.</p>
+    <form id="login-form">
+      <input type="password" id="password" name="password" placeholder="Contraseña" required autofocus autocomplete="current-password">
+      <button type="submit" id="login-btn">Entrar</button>
+    </form>
+    <p class="error" id="login-error" hidden>Contraseña incorrecta.</p>
+    <a href="/" class="back-link">← Volver al portfolio</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const btn = document.getElementById('login-btn');
+    const errorEl = document.getElementById('login-error');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.hidden = true;
+      btn.disabled = true;
+      btn.textContent = 'Comprobando...';
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: document.getElementById('password').value })
+        });
+
+        if (res.ok) {
+          window.location.href = '/admin/';
+        } else {
+          errorEl.hidden = false;
+        }
+      } catch (err) {
+        errorEl.textContent = 'Error de conexión. Inténtalo de nuevo.';
+        errorEl.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -15,8 +15,35 @@
     <meta property="og:description" content="Portafolio profesional de Adrián Mira. Sistemas, Redes y Desarrollo Web.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://portafolios-adrianmira.vercel.app/">
+    <meta property="og:site_name" content="Adrián Mira | Portfolio">
     <meta property="og:image" content="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
-    
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Adrián Mira | Técnico SMR">
+    <meta name="twitter:description" content="Portafolio profesional de Adrián Mira. Sistemas, Redes y Desarrollo Web.">
+    <meta name="application-name" content="Adrián Mira">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Adrián Mira",
+      "url": "https://portafolios-adrianmira.vercel.app/",
+      "jobTitle": "Técnico en Sistemas Microinformáticos y Redes",
+      "email": "mailto:mirasanchezadrian@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Albacete",
+        "addressRegion": "Castilla-La Mancha",
+        "addressCountry": "ES"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/adri%C3%A1n-mira-s%C3%A1nchez-743363357/",
+        "https://github.com/adrianmiratech",
+        "https://www.instagram.com/adrianmira.tech/"
+      ]
+    }
+    </script>
+
     <style>
         /* VARIABLES MODERNAS */
         :root {
@@ -48,7 +75,7 @@
         }
 
         *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; cursor: none; }
+        html { scroll-behavior: smooth; }
 
         body {
           margin: 0;
@@ -81,18 +108,11 @@
 
         /* RESPETO A PREFERENCIAS DE MOVIMIENTO REDUCIDO */
         @media (prefers-reduced-motion: reduce) {
-          html { scroll-behavior: auto; cursor: auto; }
-          .cursor-dot, .cursor-outline { display: none; }
+          html { scroll-behavior: auto; }
           .reveal { opacity: 1; transform: none; transition: none; }
           .animate-header, .animate-hero-left, .animate-hero-right { animation: none; }
           .hero-dot, .type-cursor { animation: none; }
           * { scroll-behavior: auto !important; }
-        }
-
-        /* CURSOR NATIVO EN DISPOSITIVOS TÁCTILES */
-        @media (pointer: coarse) {
-          html, a, button, input, textarea { cursor: auto !important; }
-          .cursor-dot, .cursor-outline { display: none; }
         }
 
         /* CLASES UTILITARIAS */
@@ -130,22 +150,6 @@
         .animate-hero-left { animation: fadeRight 1s ease-out forwards; }
         .animate-hero-right { animation: fadeLeft 1s ease-out forwards; }
 
-        /* CURSOR PERSONALIZADO */
-        .cursor-dot {
-          width: 8px; height: 8px; background-color: var(--accent);
-          position: fixed; top: 0; left: 0; border-radius: 50%; z-index: 9999;
-          pointer-events: none; transform: translate(-50%, -50%);
-        }
-        .cursor-outline {
-          width: 40px; height: 40px; border: 2px solid rgba(99, 102, 241, 0.5);
-          position: fixed; top: 0; left: 0; border-radius: 50%; z-index: 9998;
-          pointer-events: none; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s;
-        }
-        
-        a:hover ~ .cursor-outline, button:hover ~ .cursor-outline, .skill-tag:hover ~ .cursor-outline {
-            width: 60px; height: 60px; border-color: var(--accent); background: rgba(99, 102, 241, 0.1);
-        }
-
         .container {
           width: 90%;
           max-width: var(--max-width);
@@ -176,7 +180,6 @@
           color: var(--text);
           font-size: 1.2rem;
           letter-spacing: -0.5px;
-          cursor: none;
         }
 
         .main-nav ul {
@@ -192,7 +195,6 @@
           color: var(--muted);
           font-size: 0.9rem;
           transition: color 0.3s;
-          cursor: none;
         }
 
         .main-nav a:hover { color: var(--accent); }
@@ -269,7 +271,6 @@
             font-size: 1rem;
             font-weight: 600;
             transition: all 0.3s ease;
-            cursor: none;
             will-change: transform;
         }
 
@@ -277,6 +278,29 @@
             background: var(--accent);
             color: white;
             box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .cv-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+        .btn-view-cv {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            will-change: transform;
+        }
+
+        .btn-view-cv:hover {
+            color: var(--text);
+            border-color: var(--accent);
         }
 
         /* ESTILOS PARA LISTA DE CONTACTO DEL PERFIL */
@@ -294,7 +318,7 @@
 
         .contact-details { display: flex; flex-direction: column; }
         .contact-details strong { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.2rem; }
-        .contact-details span, .contact-details a { font-size: 0.95rem; color: var(--text); text-decoration: none; cursor: none; }
+        .contact-details span, .contact-details a { font-size: 0.95rem; color: var(--text); text-decoration: none; }
         .contact-details a:hover { color: var(--accent); }
 
         /* GRID DE TARJETAS */
@@ -320,7 +344,7 @@
 
         /* LISTAS PARA HERRAMIENTAS Y HABILIDADES */
         .skills-container { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; }
-        .skill-tag { background: rgba(99, 102, 241, 0.1); color: var(--text); border: 1px solid var(--accent); padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.9rem; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); cursor: none; }
+        .skill-tag { background: rgba(99, 102, 241, 0.1); color: var(--text); border: 1px solid var(--accent); padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.9rem; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .skill-tag:hover { background: rgba(99, 102, 241, 0.2); transform: translateY(-5px) scale(1.05); box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3); }
 
         .tools-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; padding: 0; }
@@ -330,17 +354,17 @@
         .tool-name strong { display: block; color: var(--text); }
 
         /* ESTILOS PARA PROYECTOS */
-        .btn-project { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.2rem; padding: 0.5rem 1rem; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 0.4rem; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: all 0.3s ease; cursor: none; }
+        .btn-project { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.2rem; padding: 0.5rem 1rem; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 0.4rem; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: all 0.3s ease; }
         .btn-project:hover { background: var(--accent); color: white; transform: translateY(-2px); }
 
         /* ESTILOS DEL FORMULARIO DE CONTACTO */
         .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
         .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
         .form-group label { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
-        .form-group input, .form-group textarea { background: var(--input-bg); border: 1px solid var(--border); padding: 0.8rem 1rem; border-radius: 0.5rem; color: var(--text); font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s, box-shadow 0.3s; cursor: none; }
+        .form-group input, .form-group textarea { background: var(--input-bg); border: 1px solid var(--border); padding: 0.8rem 1rem; border-radius: 0.5rem; color: var(--text); font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s, box-shadow 0.3s; }
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2); }
 
-        .btn-submit { background: var(--accent); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 0.5rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s, transform 0.2s; margin-top: 0.5rem; cursor: none; }
+        .btn-submit { background: var(--accent); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 0.5rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s, transform 0.2s; margin-top: 0.5rem; }
         .btn-submit:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4); }
         .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
@@ -361,7 +385,7 @@
         .theme-toggle {
           background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
           width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-          font-size: 1rem; cursor: none; transition: transform 0.3s, border-color 0.3s;
+          font-size: 1rem; cursor: pointer; transition: transform 0.3s, border-color 0.3s;
         }
         .theme-toggle:hover { border-color: var(--accent); transform: rotate(15deg); }
 
@@ -375,7 +399,7 @@
           position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
           width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border);
           background: var(--accent); color: white; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
-          cursor: none; opacity: 0; pointer-events: none; transform: translateY(20px);
+          cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(20px);
           transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s;
           box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
         }
@@ -393,7 +417,7 @@
         .footer-name { font-size: 1.1rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
         .footer-copy { font-size: 0.85rem; color: var(--muted); }
         .footer-social { display: flex; gap: 1.2rem; }
-        .footer-social a { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s, transform 0.2s; cursor: none; }
+        .footer-social a { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s, transform 0.2s; }
         .footer-social a:hover { color: var(--accent); transform: translateY(-3px); }
         .footer-social svg { width: 20px; height: 20px; fill: currentColor; }
 
@@ -404,13 +428,12 @@
           .hero-title { font-size: 2.2rem; }
           .hero-text { text-align: left; } 
           .typewriter-container { justify-content: center; display: flex; }
+          .cv-actions { justify-content: center; }
           .main-nav ul { flex-wrap: wrap; justify-content: center; }
           .contact-list li { justify-content: center; flex-direction: column; text-align: center; gap: 0.5rem;}
           .footer-inner { flex-direction: column; text-align: center; justify-content: center; }
           .footer-brand { align-items: center; }
           .footer-social { justify-content: center; margin-top: 0.5rem; }
-          html, a, button, input, textarea { cursor: auto !important; }
-          .cursor-dot, .cursor-outline { display: none; }
           .header-inner { flex-wrap: wrap; justify-content: center; }
           .back-to-top { width: 42px; height: 42px; bottom: 1rem; right: 1rem; }
         }
@@ -420,9 +443,6 @@
 
     <a href="#main-content" class="skip-link">Saltar al contenido</a>
     <div class="scroll-progress"></div>
-
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
 
     <header class="site-header animate-header">
       <div class="container header-inner">
@@ -434,6 +454,7 @@
             <li><a href="#formacion">Formación</a></li>
             <li><a href="#proyectos">Proyectos</a></li>
             <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#servicios">Servicios</a></li>
             <li><a href="#contacto-form">Contacto</a></li>
           </ul>
         </nav>
@@ -458,8 +479,8 @@
                   <span id="typewriter-text"></span><span class="type-cursor"></span>
               </div>
 
-              <p class="hero-text">Persona responsable, proactiva y con gran capacidad de aprendizaje. Adaptable al trabajo en equipo y enfocada en la mejora continua de mis competencias técnicas y resolución de problemas.</p>
-              
+              <p class="hero-text">Técnico SMR titulado con 500 horas de prácticas y contrato activo en soporte IT. Persona responsable, proactiva y con gran capacidad de aprendizaje, formada en redes TCP/IP, sistemas Linux/Windows y desarrollo web, con proyección hacia la administración de sistemas y la ciberseguridad.</p>
+
               <div class="skills-container mt-1-5">
                   <span class="skill-tag">Disponibilidad para viajar</span>
                   <span class="skill-tag">Habilidades comunicativas</span>
@@ -467,9 +488,14 @@
                   <span class="skill-tag">Incorporación inmediata</span>
               </div>
 
-              <a href="CV_Adrian_Mira.pdf" download="CV_Adrian_Mira.pdf" class="btn-download-cv magnetic-btn mt-1-5">
-                  <span style="font-size: 1.2rem;">📄</span> Descargar CV en PDF
-              </a>
+              <div class="cv-actions mt-1-5">
+                <a href="CV_Adrian_Mira.pdf" download="CV_Adrian_Mira.pdf" class="btn-download-cv magnetic-btn">
+                    <span style="font-size: 1.2rem;">📄</span> Descargar CV en PDF
+                </a>
+                <a href="CV_Adrian_Mira.pdf" target="_blank" rel="noopener noreferrer" class="btn-view-cv magnetic-btn">
+                    <span style="font-size: 1.2rem;">👁️</span> Ver CV
+                </a>
+              </div>
             </div>
             
             <aside class="hero-card contact-info animate-hero-right" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
@@ -479,7 +505,7 @@
                   <div class="contact-icon">📞</div>
                   <div class="contact-details">
                     <strong>Teléfono</strong>
-                    <span>+34 613115536</span>
+                    <span>+34 613 115 536</span>
                   </div>
                 </li>
                 <li>
@@ -492,10 +518,17 @@
                   </div>
                 </li>
                 <li>
+                  <div class="contact-icon">📍</div>
+                  <div class="contact-details">
+                    <strong>Ubicación</strong>
+                    <span>Albacete, Castilla-La Mancha</span>
+                  </div>
+                </li>
+                <li>
                   <div class="contact-icon">🗣️</div>
                   <div class="contact-details">
                     <strong>Idiomas</strong>
-                    <span>Español (Nativo) | Inglés (Técnico)</span>
+                    <span>Español (Nativo) | Inglés Técnico (B1, en proceso)</span>
                   </div>
                 </li>
               </ul>
@@ -506,18 +539,36 @@
         <section id="experiencia" class="section">
           <h2 class="section-title reveal">Experiencia</h2>
           <div class="card-grid">
-            
+
             <div class="card reveal" data-tilt data-tilt-max="3" data-tilt-glare data-tilt-max-glare="0.1">
               <div class="card-header">
-                <span class="card-meta">Formación en Empresa</span>
-                <h3>Tienda Electropolis S.L.</h3>
+                <span class="card-meta">Contrato en Vigor</span>
+                <h3>Técnico de Soporte IT</h3>
               </div>
-              
-              <p class="card-subtitle">CFGM Sistemas Microinformáticos y Redes.</p>
-              <p class="card-text-justified">
-                Prácticas en entorno real aplicando conocimientos de mantenimiento de hardware, configuración de redes locales y soporte a sistemas. Ampliación enfocada en la consolidación de competencias técnicas y atención de incidencias directas en el entorno empresarial.
-              </p>
-	      <div>
+
+              <p class="card-subtitle">Tienda Electrópolis S.L. · Albacete</p>
+              <p class="card-desc mb-0-5">Junio 2026 – Actualidad</p>
+              <ul class="list-spaced">
+                <li>Gestiono el flujo completo de tickets de soporte técnico cubriendo incidencias de hardware, software y conectividad, priorizando por criticidad y logrando una tasa de resolución en primera llamada superior al 85%.</li>
+                <li>Reviso devoluciones y gestiono garantías con proveedores, asegurando el cumplimiento de plazos y la correcta documentación del fallo.</li>
+                <li>Atiendo consultas e incidencias de clientes por mensajería, resolviendo dudas y guiando al usuario paso a paso sin necesidad de desplazamiento.</li>
+              </ul>
+            </div>
+
+            <div class="card reveal" data-tilt data-tilt-max="3" data-tilt-glare data-tilt-max-glare="0.1">
+              <div class="card-header">
+                <span class="card-meta">Prácticas FCT</span>
+                <h3>Técnico de Soporte IT</h3>
+              </div>
+
+              <p class="card-subtitle">Tienda Electrópolis S.L. · Albacete</p>
+              <p class="card-desc mb-0-5">2024 – 2026 · CFGM SMR, 1.er y 2.º año</p>
+              <ul class="list-spaced">
+                <li>Gestioné y respondí tickets de soporte técnico progresando de tareas supervisadas a resolución autónoma de incidencias.</li>
+                <li>Revisé devoluciones y tramité garantías de más de 40 equipos a lo largo del ciclo formativo.</li>
+                <li>Configuré y diagnostiqué redes LAN: cableado estructurado, configuración de routers/switches y análisis de tráfico con Wireshark.</li>
+              </ul>
+              <div class="mt-1-5">
                 <span class="hours-badge">500 Horas</span>
               </div>
             </div>
@@ -538,7 +589,7 @@
     <div class="card reveal" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
       <div class="card-meta">2024 - 2026</div>
       <h3>CFGM Sistemas Microinformáticos y Redes</h3>
-      <p class="card-desc">Formación profesional de Grado Medio.</p>
+      <p class="card-desc">Formación profesional de Grado Medio — Título obtenido.</p>
     </div>
     <div class="card reveal" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
       <div class="card-meta">2026 - 2028</div>
@@ -618,12 +669,15 @@
             <span class="skill-tag">Virtualización de Sistemas</span>
             <span class="skill-tag">Configuración de Redes Locales</span>
             <span class="skill-tag">Servicios en Red</span>
-            <span class="skill-tag">Gestión de Dominios y AD</span>
+            <span class="skill-tag">Active Directory (Lab)</span>
             <span class="skill-tag">Mantenimiento Informático</span>
             <span class="skill-tag">Seguridad Informática</span>
+            <span class="skill-tag">Kali Linux (Básico)</span>
+            <span class="skill-tag">DNS / DHCP</span>
             <span class="skill-tag">Copias de Seguridad y Respaldo</span>
             <span class="skill-tag">Soporte Técnico (Helpdesk)</span>
-            <span class="skill-tag">Soporte Ofimático</span>
+            <span class="skill-tag">Git (Básico)</span>
+            <span class="skill-tag">Microsoft 365 / Google Workspace</span>
           </div>
 
           <h3 class="reveal skills-title mt-2">Software y Herramientas</h3>
@@ -657,6 +711,73 @@
             <div class="tool-item reveal">
               <span class="item-icon">🤝</span>
               <div class="tool-name"><strong>TeamViewer / Anydesk</strong></div>
+            </div>
+
+            <div class="tool-item reveal">
+              <span class="item-icon">🐉</span>
+              <div class="tool-name"><strong>Kali Linux</strong></div>
+            </div>
+
+            <div class="tool-item reveal">
+              <span class="item-icon">🔧</span>
+              <div class="tool-name"><strong>Git</strong></div>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="servicios" class="section mt-3">
+          <h2 class="section-title reveal">Servicios como Programador</h2>
+
+          <div class="card reveal mb-1-5" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
+            <p class="card-text-justified">
+              Ofrezco desarrollo de páginas web y aplicaciones a medida: landing pages, portfolios, formularios de contacto/reclutamiento y sitios para comunidades online. Actualmente curso el <strong>CFGS de Desarrollo de Aplicaciones Web (DAW)</strong> y, al terminar, continuaré con el <strong>CFGS de Desarrollo de Aplicaciones Multiplataforma (DAM)</strong> para cubrir también el desarrollo de aplicaciones de escritorio y móviles, con el objetivo de dominar todas las áreas del desarrollo de software.
+            </p>
+          </div>
+
+          <div class="card-grid grid-1">
+
+            <div class="card reveal" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
+              <div class="card-meta">Landing de Reclutamiento</div>
+              <h3>SAED — San Andreas Emergency Departments</h3>
+              <p class="card-text-justified">
+                Landing page de reclutamiento para una comunidad de roleplay en FiveM, con formulario de postulación validado y presentación de los departamentos de emergencia médicos y de bomberos.
+              </p>
+              <div class="skills-container skills-project">
+                <span class="skill-tag skill-tag-sm">HTML5</span>
+                <span class="skill-tag skill-tag-sm">CSS</span>
+                <span class="skill-tag skill-tag-sm">JavaScript</span>
+              </div>
+              <a href="https://saed-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
+            </div>
+
+            <div class="card reveal" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
+              <div class="card-meta">Web de Comunidad Online</div>
+              <h3>Old State RP</h3>
+              <p class="card-text-justified">
+                Sitio oficial de una comunidad de roleplay serio en FiveM: normativa, cola de conexión, panel con inicio de sesión mediante Discord, economía dinámica, facciones y tienda integrada.
+              </p>
+              <div class="skills-container skills-project">
+                <span class="skill-tag skill-tag-sm">HTML5</span>
+                <span class="skill-tag skill-tag-sm">CSS</span>
+                <span class="skill-tag skill-tag-sm">JavaScript</span>
+                <span class="skill-tag skill-tag-sm">Discord OAuth</span>
+              </div>
+              <a href="https://oldstate.sub-yorkhost.fr/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
+            </div>
+
+            <div class="card reveal" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.05">
+              <div class="card-meta">Portfolio Profesional</div>
+              <h3>Luis Mira — Locutor de Voz en Off</h3>
+              <p class="card-text-justified">
+                Portfolio profesional para un locutor de voz en off, con demos de audio, reseñas de clientes y formulario de contacto para solicitar presupuestos.
+              </p>
+              <div class="skills-container skills-project">
+                <span class="skill-tag skill-tag-sm">HTML5</span>
+                <span class="skill-tag skill-tag-sm">CSS</span>
+                <span class="skill-tag skill-tag-sm">JavaScript</span>
+              </div>
+              <a href="https://luismiralavozenoff.com/" target="_blank" rel="noopener noreferrer" class="btn-project">Ver sitio ↗</a>
             </div>
 
           </div>
@@ -715,23 +836,6 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", (event) => {
-            
-            // 1. LÓGICA DEL CURSOR PERSONALIZADO
-            const cursorDot = document.querySelector('.cursor-dot');
-            const cursorOutline = document.querySelector('.cursor-outline');
-
-            window.addEventListener('mousemove', function(e) {
-                const posX = e.clientX;
-                const posY = e.clientY;
-
-                cursorDot.style.left = `${posX}px`;
-                cursorDot.style.top = `${posY}px`;
-
-                cursorOutline.animate({
-                    left: `${posX}px`,
-                    top: `${posY}px`
-                }, { duration: 500, fill: "forwards" });
-            });
 
             // 2. EFECTO TYPEWRITER (MÁQUINA DE ESCRIBIR)
             const words = ["Tecnico en Sistemas Microinformáticos y Redes", "Desarrollador Web", "Apasionado por la Tecnología"];
@@ -931,6 +1035,35 @@
                         formSubmitBtn.textContent = 'Enviar Mensaje';
                     });
                 });
+            }
+
+            // 11. REGISTRO DE VISITAS PARA EL PANEL PRIVADO DE ESTADÍSTICAS
+            function sendTrack(path) {
+                const payload = JSON.stringify({ path, referrer: document.referrer || null });
+                try {
+                    if (navigator.sendBeacon) {
+                        navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
+                    } else {
+                        fetch('/api/track', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: payload,
+                            keepalive: true
+                        }).catch(() => {});
+                    }
+                } catch (e) {}
+            }
+
+            sendTrack(window.location.pathname);
+
+            const cvDownloadLink = document.querySelector('.btn-download-cv');
+            if (cvDownloadLink) {
+                cvDownloadLink.addEventListener('click', () => sendTrack('/cv-download'));
+            }
+
+            const cvViewLink = document.querySelector('.btn-view-cv');
+            if (cvViewLink) {
+                cvViewLink.addEventListener('click', () => sendTrack('/cv-view'));
             }
 
         });

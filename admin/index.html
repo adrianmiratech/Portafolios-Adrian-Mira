@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de estadísticas | Adrián Mira</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+  <style>
+    :root {
+      --bg-color: #030712;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --card-bg: rgba(17, 24, 39, 0.7);
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 1rem;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 50% -20%, #1e1b4b 0%, transparent 50%),
+        radial-gradient(circle at 0% 100%, #0f172a 0%, transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { width: 92%; max-width: 1100px; margin: 0 auto; padding: 2rem 0 4rem; }
+    header.top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+    }
+    header.top h1 { font-size: 1.5rem; margin: 0; }
+    header.top p { color: var(--muted); margin: 0.2rem 0 0; font-size: 0.85rem; }
+    .btn-logout {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 0.6rem 1.1rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+    }
+    .btn-logout:hover { color: var(--text); border-color: var(--accent); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .kpi-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+    .kpi-card .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-card .kpi-value { font-size: 2rem; font-weight: 800; margin-top: 0.3rem; }
+
+    .panels-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+    @media (max-width: 800px) { .panels-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .panel h2 { font-size: 1rem; margin: 0 0 1.2rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .bars { display: flex; flex-direction: column; gap: 0.9rem; }
+    .bar-row { font-size: 0.85rem; }
+    .bar-row .bar-label { display: flex; justify-content: space-between; margin-bottom: 0.3rem; word-break: break-all; }
+    .bar-row .bar-track { background: rgba(255,255,255,0.05); border-radius: 0.3rem; height: 8px; overflow: hidden; }
+    .bar-row .bar-fill { background: var(--accent); height: 100%; border-radius: 0.3rem; }
+
+    .day-chart { display: flex; align-items: flex-end; gap: 4px; height: 140px; }
+    .day-chart .day-bar { flex: 1; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
+    .day-chart .day-bar:hover { background: var(--accent-hover); }
+    .day-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 0.5rem; }
+
+    .empty { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 1rem 0; }
+    .loading { text-align: center; color: var(--muted); padding: 4rem 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top">
+      <div>
+        <h1>Panel de estadísticas</h1>
+        <p>Últimos 30 días · Adrián Mira</p>
+      </div>
+      <button class="btn-logout" id="logout-btn">Cerrar sesión</button>
+    </header>
+
+    <div id="app">
+      <p class="loading">Cargando estadísticas...</p>
+    </div>
+  </div>
+
+  <script>
+    const app = document.getElementById('app');
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderBars(items, emptyText) {
+      if (!items.length) return `<p class="empty">${emptyText}</p>`;
+      const max = Math.max(...items.map((i) => i.count));
+      return `<div class="bars">${items
+        .map(
+          (item) => `
+        <div class="bar-row">
+          <div class="bar-label"><span>${escapeHtml(item.label)}</span><span>${item.count}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(item.count / max) * 100}%"></div></div>
+        </div>`
+        )
+        .join('')}</div>`;
+    }
+
+    function renderDayChart(viewsByDay) {
+      const days = [];
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        days.push(d.toISOString().slice(0, 10));
+      }
+      const values = days.map((d) => viewsByDay[d] || 0);
+      const max = Math.max(1, ...values);
+
+      const bars = values
+        .map((v, idx) => `<div class="day-bar" style="height:${(v / max) * 100}%" title="${days[idx]}: ${v}"></div>`)
+        .join('');
+
+      return `
+        <div class="day-chart">${bars}</div>
+        <div class="day-labels"><span>${days[0]}</span><span>${days[days.length - 1]}</span></div>
+      `;
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/stats');
+        if (res.status === 401) {
+          window.location.href = '/login.html';
+          return;
+        }
+        if (!res.ok) throw new Error('Error al cargar estadísticas');
+
+        const data = await res.json();
+
+        app.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Visitas totales</div><div class="kpi-value">${data.totalViews}</div></div>
+            <div class="kpi-card"><div class="kpi-label">Visitantes únicos (total)</div><div class="kpi-value">${data.uniqueVisitorsTotal}</div></div>
+            <div class="kpi-card"><div class="kpi-label">Visitantes únicos (30 días)</div><div class="kpi-value">${data.uniqueVisitors30d}</div></div>
+            <div class="kpi-card"><div class="kpi-label">Descargas de CV</div><div class="kpi-value">${data.cvDownloads}</div></div>
+          </div>
+
+          <div class="panel">
+            <h2>Visitas por día (últimos 30 días)</h2>
+            ${renderDayChart(data.viewsByDay)}
+          </div>
+
+          <div class="panels-grid">
+            <div class="panel">
+              <h2>Páginas más visitadas</h2>
+              ${renderBars(data.topPages, 'Todavía no hay datos de páginas.')}
+            </div>
+            <div class="panel">
+              <h2>Dispositivos</h2>
+              ${renderBars(data.deviceBreakdown, 'Todavía no hay datos de dispositivos.')}
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Referrers principales</h2>
+            ${renderBars(data.topReferrers, 'Todavía no hay visitas con referrer externo.')}
+          </div>
+        `;
+      } catch (err) {
+        app.innerHTML = '<p class="empty">No se pudieron cargar las estadísticas. Inténtalo de nuevo más tarde.</p>';
+      }
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login.html';
+    });
+
+    loadStats();
+  </script>
+</body>
+</html>
