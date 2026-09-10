@@ -418,13 +418,32 @@
         .theme-toggle:hover { border-color: var(--accent); transform: rotate(15deg); }
 
         /* SELECTOR DE IDIOMA */
-        .lang-select {
+        .lang-switcher { position: relative; }
+        .lang-select-btn {
+          display: flex; align-items: center; gap: 0.45rem;
           background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
-          height: 36px; border-radius: 1rem; padding: 0 0.6rem;
-          font-size: 0.85rem; cursor: pointer; transition: border-color 0.3s;
+          height: 36px; border-radius: 1rem; padding: 0 0.7rem;
+          font-size: 0.85rem; font-family: inherit; cursor: pointer; transition: border-color 0.3s;
         }
-        .lang-select:hover { border-color: var(--accent); }
-        .lang-select option { background: var(--bg-color); color: var(--text); }
+        .lang-select-btn:hover, .lang-select-btn[aria-expanded="true"] { border-color: var(--accent); }
+        .lang-flag { display: block; border-radius: 2px; }
+        .lang-caret { color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+        .lang-select-btn[aria-expanded="true"] .lang-caret { transform: rotate(180deg); }
+        .lang-menu {
+          position: absolute; top: calc(100% + 0.4rem); right: 0; z-index: 200;
+          background: var(--card-bg); border: 1px solid var(--border); border-radius: 0.8rem;
+          padding: 0.35rem; min-width: 170px; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+          display: flex; flex-direction: column; gap: 0.15rem;
+        }
+        .lang-option {
+          display: flex; align-items: center; gap: 0.6rem; width: 100%;
+          background: transparent; border: none; color: var(--text); text-align: left;
+          font-size: 0.85rem; font-family: inherit; padding: 0.45rem 0.6rem; border-radius: 0.5rem; cursor: pointer;
+          transition: background 0.15s;
+        }
+        .lang-option:hover, .lang-option:focus-visible { background: rgba(99, 102, 241, 0.12); outline: none; }
+        .lang-option.active { color: var(--accent); font-weight: 600; }
+        .lang-option img { display: block; border-radius: 2px; }
 
         .header-inner { gap: 1rem; }
         .header-actions { display: flex; align-items: center; gap: 1rem; }
@@ -506,14 +525,21 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <select id="lang-select" class="lang-select" aria-label="Seleccionar idioma / Select language" title="Idioma">
-            <option value="es">🇪🇸 Español</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="zh">🇨🇳 中文</option>
-            <option value="it">🇮🇹 Italiano</option>
-          </select>
+          <div class="lang-switcher" id="lang-switcher">
+            <button type="button" class="lang-select-btn" id="lang-select-btn" aria-haspopup="true" aria-expanded="false" aria-label="Seleccionar idioma / Select language" title="Idioma">
+              <img class="lang-flag" id="lang-flag-current" src="https://flagcdn.com/24x18/es.png" srcset="https://flagcdn.com/48x36/es.png 2x" width="24" height="18" alt="">
+              <span id="lang-label-current">Español</span>
+              <svg class="lang-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="lang-menu" id="lang-menu" hidden>
+              <button type="button" class="lang-option" data-lang="es" data-label="Español"><img src="https://flagcdn.com/24x18/es.png" srcset="https://flagcdn.com/48x36/es.png 2x" width="24" height="18" alt="">Español</button>
+              <button type="button" class="lang-option" data-lang="en" data-label="English"><img src="https://flagcdn.com/24x18/gb.png" srcset="https://flagcdn.com/48x36/gb.png 2x" width="24" height="18" alt="">English</button>
+              <button type="button" class="lang-option" data-lang="fr" data-label="Français"><img src="https://flagcdn.com/24x18/fr.png" srcset="https://flagcdn.com/48x36/fr.png 2x" width="24" height="18" alt="">Français</button>
+              <button type="button" class="lang-option" data-lang="de" data-label="Deutsch"><img src="https://flagcdn.com/24x18/de.png" srcset="https://flagcdn.com/48x36/de.png 2x" width="24" height="18" alt="">Deutsch</button>
+              <button type="button" class="lang-option" data-lang="zh" data-label="中文"><img src="https://flagcdn.com/24x18/cn.png" srcset="https://flagcdn.com/48x36/cn.png 2x" width="24" height="18" alt="">中文</button>
+              <button type="button" class="lang-option" data-lang="it" data-label="Italiano"><img src="https://flagcdn.com/24x18/it.png" srcset="https://flagcdn.com/48x36/it.png 2x" width="24" height="18" alt="">Italiano</button>
+            </div>
+          </div>
           <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">🌙</button>
         </div>
       </div>
@@ -1395,15 +1421,51 @@
                 document.documentElement.lang = lang;
                 restartTypewriter(t('typewriterWords'));
 
-                const langSelect = document.getElementById('lang-select');
-                if (langSelect) langSelect.value = lang;
+                const flagCodes = { es: 'es', en: 'gb', fr: 'fr', de: 'de', zh: 'cn', it: 'it' };
+                const activeOption = document.querySelector(`.lang-option[data-lang="${lang}"]`);
+                const flagImg = document.getElementById('lang-flag-current');
+                const labelSpan = document.getElementById('lang-label-current');
+                if (activeOption && flagImg && labelSpan) {
+                    const code = flagCodes[lang] || 'es';
+                    flagImg.src = `https://flagcdn.com/24x18/${code}.png`;
+                    flagImg.srcset = `https://flagcdn.com/48x36/${code}.png 2x`;
+                    labelSpan.textContent = activeOption.dataset.label;
+                }
+                document.querySelectorAll('.lang-option').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.lang === lang);
+                });
 
                 try { localStorage.setItem('lang', lang); } catch (e) {}
             }
 
-            const langSelect = document.getElementById('lang-select');
-            if (langSelect) {
-                langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+            const langSwitcher = document.getElementById('lang-switcher');
+            const langBtn = document.getElementById('lang-select-btn');
+            const langMenu = document.getElementById('lang-menu');
+            if (langSwitcher && langBtn && langMenu) {
+                const closeLangMenu = () => {
+                    langMenu.hidden = true;
+                    langBtn.setAttribute('aria-expanded', 'false');
+                };
+                const openLangMenu = () => {
+                    langMenu.hidden = false;
+                    langBtn.setAttribute('aria-expanded', 'true');
+                };
+                langBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    langMenu.hidden ? openLangMenu() : closeLangMenu();
+                });
+                langMenu.querySelectorAll('.lang-option').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        applyLanguage(btn.dataset.lang);
+                        closeLangMenu();
+                    });
+                });
+                document.addEventListener('click', (e) => {
+                    if (!langSwitcher.contains(e.target)) closeLangMenu();
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeLangMenu();
+                });
             }
 
             const supportedLangs = ['es', 'en', 'fr', 'de', 'zh', 'it'];
@@ -1414,7 +1476,7 @@
                 const browserLang = (navigator.language || 'es').slice(0, 2).toLowerCase();
                 initialLang = supportedLangs.includes(browserLang) ? browserLang : 'es';
             }
-            if (initialLang !== 'es') applyLanguage(initialLang);
+            applyLanguage(initialLang);
 
         });
     </script>
